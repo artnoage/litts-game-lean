@@ -81,3 +81,7 @@ Besides the ordinary build, the compiled files were replayed with `leanchecker` 
 checked with the independent kernel `nanoda`.
 
 The proofs were developed with substantial assistance from AI systems.
+
+## License
+
+Copyright 2026 Vaios Laschos. Released under the Apache License 2.0, see [LICENSE](LICENSE).
