@@ -32,7 +32,43 @@ statement files, which contain definitions and propositions and no proofs.
 | `Litt/Dominance.lean` | The dominance condition: `deficit`, `LawOrderingDominance` |
 | `Litt/Margin.lean` | Winning margins: `excessMean`, `marginMean`, `LawExcess`, `LawConvex`, `MarginLarge` |
 
-## Main theorems
+## Unified proof for uniform letters
+
+The entry point is [Litt/Unified.lean](Litt/Unified.lean). The theorem
+`Litt.Unified.uniform` proves `FiniteHorizon α ∧ Fair α` for every finite alphabet.
+The first formulation and its proof files are retained. The two derivations use the
+same definitions in [Litt/Statement.lean](Litt/Statement.lean).
+
+To follow the argument, start with the conclusion in `Unified/Uniform.lean`.
+The proof uses the first nonzero coefficient to locate the first strict comparison.
+It then shows that the lead stays strict by finding one positive summand at every
+later horizon. The remaining files establish the coefficient inequalities that
+make this possible.
+
+| Files under `Litt/Unified/` | Role |
+| --- | --- |
+| `Walk`, `Avoid`, `Circle` | Count closed walks that avoid both words. In probability normalization, the coefficient of degree n of −D′/D is their mass at length n+1. |
+| `Rate`, `Subalphabet`, `TwoLetters` | Use a smaller alphabet to bound closed walks from below and turn the growth bound into a coefficient comparison. |
+| `Numerator`, `Kernel`, `Factors` | Prove both J inequalities and strict positivity of R/T. Factor the lead and the margin using the same return series. |
+| `OneRadius`, `Comparison`, `BinaryRadius` | Bound the partial sums of R/G at a single radius, then infer positivity of G/C₀ and R/C₀. |
+| `Large`, `Binary` | Establish the required word-specific estimates and apply the common argument. |
+
+The circle identity here concerns avoidance under the uniform law. The proof uses
+the renewal and score identities already in the project. For three or more letters
+it uses the existing numerical overlap bounds from Part E. For fair coins it uses
+the circle criterion for at most one negative self-overlap term. For several such
+terms it reuses earlier binary coefficient estimates. It also retains the earlier
+constant-word and short-word estimates and the finite checks of exceptional
+overlap classes. Neither derivation needs the final theorem of the other.
+
+## Biased coin examples
+
+The [proof of exactly five and six changes](lead-changes/q2-exact-six-codex.md)
+includes an [exact arithmetic check](lead-changes/q2-tail-check.py) in standard
+Python. These examples combine a finite calculation with an analytic bound for
+all later horizons. They are separate from the Lean proofs.
+
+## Main theorems of the first formalization
 
 | Paper | Lean theorem | File |
 | --- | --- | --- |
