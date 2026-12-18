@@ -67,20 +67,16 @@ private theorem log_identity (D E m : PowerSeries ℝ) (hD : constantCoeff D = 1
 
 /-- The circle formula in coefficient form. The starting window marks a position,
 so the trace counts rotations with their actual multiplicities. -/
-theorem circleFormula (hq : 0 < Fintype.card α) (A B : Window α l) (hl : 0 < l)
-    (hne : A ≠ B) (n : ℕ) :
-    let D := denom (unif α) A.val B.val
-    coeff n (-(PowerSeries.derivative D * D⁻¹)) = circle (unif α) A B (n + 1) := by
-  let p := unif α
-  have hp := unif_law hq
-  have hw : wordProb p A.val = wordProb p B.val := by
-    rw [wordProb_unif, wordProb_unif, A.property, B.property]
+theorem weightedCircle (p : α → ℝ) (hp : IsLaw p) (A B : Window α l)
+    (hl : 0 < l) (hne : A ≠ B) (hw : wordProb p A.val = wordProb p B.val) (n : ℕ) :
+    let D := denom p A.val B.val
+    coeff n (-(PowerSeries.derivative D * D⁻¹)) = circle p A B (n + 1) := by
   have ha : A.val ≠ [] := List.ne_nil_of_length_pos (by rwa [A.property])
   have h := log_identity _ _ _ (denom_one p ha) (denom_eq p A B hl hne hw)
     (removed_trace p A B hp hne)
   have htr : ∑ i : Window α l, coeff (n + 1) (visits p i i) = 1 := by
     simp only [visits_coeff p hp]
-    exact trace_unif hq l n
+    exact trace_law p hp l n
   have h2 : coeff (n + 1) (2 : PowerSeries ℝ) = 0 := by
     rw [← one_add_one_eq_two, map_add]
     simp
@@ -90,7 +86,53 @@ theorem circleFormula (hq : 0 < Fintype.card α) (A B : Window α l) (hl : 0 < l
   dsimp only
   rw [hc]
   simp only [removed, map_add, map_sum, circle, avoiding, map_sub, visits,
-    sum_sub_distrib, sum_add_distrib, p]
+    sum_sub_distrib, sum_add_distrib]
+
+/-- The uniform version requires only equality of the lengths. -/
+theorem circleFormula (hq : 0 < Fintype.card α) (A B : Window α l) (hl : 0 < l)
+    (hne : A ≠ B) (n : ℕ) :
+    let D := denom (unif α) A.val B.val
+    coeff n (-(PowerSeries.derivative D * D⁻¹)) = circle (unif α) A B (n + 1) := by
+  apply weightedCircle _ (unif_law hq) A B hl hne _ n
+  rw [wordProb_unif, wordProb_unif, A.property, B.property]
+
+/-- Each indexed circle has a marked position. Dividing by the length
+is the formal integration that removes the mark. -/
+def circleLog (p : α → ℝ) (A B : Window α l) : PowerSeries ℝ :=
+  PowerSeries.mk fun n ↦ circle p A B n / (n : ℝ)
+
+/-- The exponential form of the circle identity, with probability weights. -/
+theorem circleExp (p : α → ℝ) (hp : IsLaw p) (A B : Window α l)
+    (hl : 0 < l) (hne : A ≠ B) (hw : wordProb p A.val = wordProb p B.val) :
+    (denom p A.val B.val)⁻¹ = (PowerSeries.exp ℝ).subst (circleLog p A B) := by
+  let D := denom p A.val B.val
+  let F := circleLog p A B
+  have hd : constantCoeff D = 1 :=
+    denom_one p (List.ne_nil_of_length_pos (by rwa [A.property]))
+  have h0 : constantCoeff F = 0 := by
+    unfold F circleLog
+    rw [← coeff_zero_eq_constantCoeff_apply, coeff_mk]
+    simp
+  have hF : PowerSeries.derivative F = -(PowerSeries.derivative D * D⁻¹) := by
+    ext n
+    rw [coeff_derivative, weightedCircle p hp A B hl hne hw n]
+    unfold F circleLog
+    rw [coeff_mk, Nat.cast_add, Nat.cast_one, div_mul_cancel₀ _ (by positivity)]
+  have he : constantCoeff ((PowerSeries.exp ℝ).subst F) = 1 := by
+    rw [constantCoeff_eq, constantCoeff_subst_of_constantCoeff_zero h0, constantCoeff_exp,
+      map_one]
+  have prod : D * (PowerSeries.exp ℝ).subst F = 1 := by
+    apply PowerSeries.derivative.ext
+    · rw [Derivation.leibniz, derivative_subst (HasSubst.of_constantCoeff_zero' h0),
+        derivative_exp, derivative_one, smul_eq_mul, smul_eq_mul, hF]
+      linear_combination -((PowerSeries.exp ℝ).subst F * PowerSeries.derivative D) *
+        PowerSeries.mul_inv_cancel D (by simp [hd])
+    · rw [map_mul, hd, he, one_mul, map_one]
+  show D⁻¹ = (PowerSeries.exp ℝ).subst F
+  calc
+    _ = D⁻¹ * (D * (PowerSeries.exp ℝ).subst F) := by rw [prod, mul_one]
+    _ = _ := by rw [← mul_assoc, mul_comm D⁻¹, PowerSeries.mul_inv_cancel _ (by simp [hd]),
+      one_mul]
 
 /-- A growth lower bound for the avoiding walks yields a coefficientwise cut. -/
 theorem cut_of_circle (hq : 0 < Fintype.card α) (A B : Window α l) (hl : 0 < l)
@@ -101,6 +143,8 @@ theorem cut_of_circle (hq : 0 < Fintype.card α) (A B : Window α l) (hl : 0 < l
   intro n
   exact (hr n).trans_eq (circleFormula hq A B hl hne n).symm
 
+#print axioms circleExp
+#print axioms weightedCircle
 #print axioms circleFormula
 #print axioms cut_of_circle
 

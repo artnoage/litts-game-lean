@@ -53,11 +53,23 @@ make this possible.
 | `OneRadius`, `Comparison`, `BinaryRadius` | Bound the partial sums of R/G at a single radius, then infer positivity of G/C₀ and R/C₀. |
 | `Large`, `Binary` | Establish the required word-specific estimates and apply the common argument. |
 
-The circle identity here concerns avoidance under the uniform law. The proof uses
-the renewal and score identities already in the project. For three or more letters
-it uses the existing numerical overlap bounds from Part E. For fair coins it uses
-the circle criterion for at most one negative self-overlap term. For several such
-terms it reuses earlier binary coefficient estimates. It also retains the earlier
+The circle identity holds for any positive letter law when the two distinct
+words have the same positive length and equal probability. Let $N_k$ be the
+total probability of indexed closed walks of length $k$ that avoid both words.
+`weightedCircle` identifies $N_k$ with the coefficient of degree $k-1$ in
+$-D'/D$ for $k \ge 1$. Integrating gives the identity proved in `circleExp`,
+
+$$
+\frac{1}{D(z)} = \exp\left(\sum_{k \ge 1} \frac{N_k}{k} z^k\right).
+$$
+
+The further factorization into a product over primitive necklaces is in the paper.
+
+The uniform proof uses the renewal and score identities already in the project.
+For three or more letters it uses the numerical overlap bounds from Part E.
+For fair coins it uses the circle criterion when the difference of the two
+self-overlap polynomials has at most one negative term. For several such terms
+it reuses earlier binary coefficient estimates. It also retains the earlier
 constant-word and short-word estimates and the finite checks of exceptional
 overlap classes. Neither derivation needs the final theorem of the other.
 

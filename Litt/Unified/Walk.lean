@@ -1,5 +1,5 @@
 import Litt.PartB
-import Litt.Assembly
+import Litt.Strings
 
 /-!
 # Windows and closed walks
@@ -115,17 +115,28 @@ theorem trace_stable {ι : Type} [Fintype ι] [DecidableEq ι] (P : Matrix ι ι
   rw [Matrix.trace_sub, sub_eq_zero] at h
   exact h
 
-theorem trace_unif (hq : 0 < Fintype.card α) (l n : ℕ) :
-    (transition (unif α) l ^ (n + 1)).trace = 1 := by
-  have hp := unif_law hq
-  have stable : ∀ k ≥ l, transition (unif α) l ^ k = transition (unif α) l ^ l := by
+theorem trace_law (p : α → ℝ) (hp : IsLaw p) (l n : ℕ) :
+    (transition p l ^ (n + 1)).trace = 1 := by
+  have stable : ∀ k ≥ l, transition p l ^ k = transition p l ^ l := by
     intro k hk
     ext i j
     rw [transition_forget _ hp hk, transition_forget _ hp le_rfl]
   rw [trace_stable _ stable, Matrix.trace]
-  simp only [Matrix.diag_apply, transition_forget _ hp le_rfl, wordProb_unif]
-  have hq' : (Fintype.card α : ℝ) ≠ 0 := by positivity
-  simp [Window, inv_pow, hq']
+  simp only [Matrix.diag_apply, transition_forget _ hp le_rfl]
+  have mass : ∑ w : Fin l → α, ∏ i, p (w i) = 1 := by
+    rw [← Fintype.prod_sum (fun (_ : Fin l) x ↦ p x)]
+    simp [hp.sum_eq_one]
+  rw [← mass]
+  refine Fintype.sum_equiv (Equiv.vectorEquivFin α l) _ _ fun w ↦ ?_
+  rw [← wordProb_ofFn]
+  have e : List.ofFn ((Equiv.vectorEquivFin α l) w) = w.val := by
+    change List.ofFn w.get = w.toList
+    rw [← List.Vector.toList_ofFn, List.Vector.ofFn_get]
+  rw [e]
+
+theorem trace_unif (hq : 0 < Fintype.card α) (l n : ℕ) :
+    (transition (unif α) l ^ (n + 1)).trace = 1 :=
+  trace_law _ (unif_law hq) l n
 
 end
 end Litt.Unified
