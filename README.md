@@ -32,12 +32,12 @@ statement files, which contain definitions and propositions and no proofs.
 | `Litt/Dominance.lean` | The dominance condition: `deficit`, `LawOrderingDominance` |
 | `Litt/Margin.lean` | Winning margins: `excessMean`, `marginMean`, `LawExcess`, `LawConvex`, `MarginLarge` |
 
-## Unified proof for uniform letters
+## The proof of the paper, for uniform letters
 
 The entry point is [Litt/Unified.lean](Litt/Unified.lean). The theorem
 `Litt.Unified.uniform` proves `FiniteHorizon α ∧ Fair α` for every finite alphabet.
-The first formulation and its proof files are retained. The two derivations use the
-same definitions in [Litt/Statement.lean](Litt/Statement.lean).
+The repository contains two Lean derivations of Theorem 1: this one, which follows the
+paper, and a case-by-case derivation described below. Both use the same definitions in [Litt/Statement.lean](Litt/Statement.lean).
 
 To follow the argument, start with the conclusion in `Unified/Uniform.lean`.
 The proof uses the first nonzero coefficient to locate the first strict comparison.
@@ -65,11 +65,11 @@ $$
 
 The further factorization into a product over primitive necklaces is in the paper.
 
-The uniform proof uses the renewal and score identities already in the project.
-For three or more letters it uses the numerical overlap bounds from Part E.
+The derivation that follows the paper shares intermediate results with the case-by-case one: the renewal and score identities,
+and for three or more letters the numerical overlap bounds from Part E.
 For fair coins it uses the circle criterion when the difference of the two
 self-overlap polynomials has at most one negative term. For several such terms
-it reuses earlier binary coefficient estimates. It also retains the earlier
+it uses binary coefficient estimates of the case-by-case derivation, as well as its
 constant-word and short-word estimates and the finite checks of exceptional
 overlap classes. Neither derivation needs the final theorem of the other.
 
@@ -87,7 +87,7 @@ includes an [exact arithmetic check](lead-changes/tail-check.py) in standard
 Python. These examples combine a finite calculation with an analytic bound for
 all later horizons. They are separate from the Lean proofs.
 
-## Main theorems of the first formalization
+## Main theorems of the case-by-case derivation
 
 | Statement | Lean theorem | File |
 | --- | --- | --- |
