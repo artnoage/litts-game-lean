@@ -1,7 +1,7 @@
 """Verify the two length-12 examples in 'Finite-horizon win probabilities in Litt's game'.
 
 Run with Python 3.10+ and its standard library. All inequalities are exact.
-See q2-exact-six-codex.md for why the checks settle every horizon.
+See exact-six-changes.md for why the checks settle every horizon.
 """
 from fractions import Fraction
 from math import prod

@@ -14,11 +14,11 @@ To know that the table is complete, we bound the number of changes still possibl
 after toss 1000. The first row uses its entire allowance of two. In the second
 row a positive difference forces B to stay ahead.
 
-Run [the verification script](q2-tail-check.py) from the repository root with
+Run [the verification script](tail-check.py) from the repository root with
 Python 3.10 or later. It uses only the standard library.
 
 ```sh
-uv run --offline --no-project python -B lead-changes/q2-tail-check.py
+uv run --offline --no-project python -B lead-changes/tail-check.py
 ```
 
 The script verifies the two sequences through horizon 6000 by integer arithmetic.

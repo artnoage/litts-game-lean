@@ -73,25 +73,32 @@ it reuses earlier binary coefficient estimates. It also retains the earlier
 constant-word and short-word estimates and the finite checks of exceptional
 overlap classes. Neither derivation needs the final theorem of the other.
 
+## Every letter law
+
+The paper proves that both win probabilities stay below one half for every positive letter law and
+every pair of equally probable words of the same length at least two. Its complete proof, with the
+certificate scripts and their recorded outputs, is in [general-laws/](general-laws/README.md). That
+proof is partly computer-assisted and is not formalized in Lean.
+
 ## Biased coin examples
 
-The [proof of exactly five and six changes](lead-changes/q2-exact-six-codex.md)
-includes an [exact arithmetic check](lead-changes/q2-tail-check.py) in standard
+The [proof of exactly five and six changes](lead-changes/exact-six-changes.md)
+includes an [exact arithmetic check](lead-changes/tail-check.py) in standard
 Python. These examples combine a finite calculation with an analytic bound for
 all later horizons. They are separate from the Lean proofs.
 
 ## Main theorems of the first formalization
 
-| Paper | Lean theorem | File |
+| Statement | Lean theorem | File |
 | --- | --- | --- |
 | Theorem 1 for the fair coin, unequal autocorrelations | `litt_coin : TargetCoin` | `Litt/CoinFinal.lean` |
 | Theorem 1 for alphabets with at least three letters, unequal autocorrelations | `litt_large_alphabet : TargetLarge` | `Litt/Final.lean` |
 | Theorem 1, equal autocorrelations, every alphabet | `litt_fair : TargetFair` | `Litt/Final.lean` |
 | Exchangeability for equal weighted self-overlaps | `law_exchangeable : LawExchangeable` | `Litt/Final.lean` |
-| General letter laws, part (1) | `law_fair`, `law_first_difference` | `Litt/Final.lean` |
-| General letter laws, part (2) | `law_half : LawHalf` | `Litt/Final.lean` |
-| General letter laws, part (3) | `law_ordering_dominance : LawOrderingDominance` | `Litt/DomFinal.lean` |
-| Special case of part (3): uniform letters, or no self-overlap of `B` heavier than that of `A` | `law_ordering : LawOrdering` | `Litt/Final.lean` |
+| Fair game and first difference, every letter law | `law_fair`, `law_first_difference` | `Litt/Final.lean` |
+| Below one half when no letter has probability above `1/3` | `law_half : LawHalf` | `Litt/Final.lean` |
+| Ordering under a dominance condition on the self-overlaps | `law_ordering_dominance : LawOrderingDominance` | `Litt/DomFinal.lean` |
+| Ordering for uniform letters, or when no self-overlap of `B` is heavier than that of `A` | `law_ordering : LawOrdering` | `Litt/Final.lean` |
 | Convex order of the winning margins | `law_excess`, `law_convex`, `margin_large` | `Litt/MarginProof.lean` |
 
 ## How the proof is organized
