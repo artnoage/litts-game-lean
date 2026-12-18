@@ -607,20 +607,20 @@ no letter more than l-2 times, a slide, no pure slide. The slide's Z != T^i has 
   shift one).
 * **Twin slide**, oriented A = yY, B = YT, p_y = p_T = t. pi <= max(2^-l, (l-2)^(l-2)/l^l) [with M copies of y and T together, M >= 2,
   pi <= 2^-M M^M (l-M)^(l-M)/l^l, which is convex in M, so the maximum is at an end; M = 1 is smaller], so l pi <= 7/128 for l >= 7, and l pi <= 1/l
-  for l >= 200; r = 1+2.3 pi, r^2 <= 1.0366, r^3 <= 1.0554, r^(l-1) <= 1.1138, r^l <= 1.15 (so 1-r+2 pi r^l = pi(2r^l-2.3) <= 0).
+  for l >= 200; r = 1+2.3 pi, r^2 <= 1.0366, r^3 <= 1.0554, r^(l-1) <= 1.1139, r^l <= 1.15 (so 1-r+2 pi r^l = pi(2r^l-2.3) <= 0).
   Let d1 be the first period of Y and j the first shift of the other direction, d = 1+j (A and B are windows of a d-periodic sequence; d = 2 gives
   a = b).
   (a) d1 = 2: then (a != b) the other cross sum is 0 (a common word must begin with y and end with T); v <= tr + t r^(l-1)/3; at most one word
-      alternates. Sums <= .845, .714, .989.
+      alternates. Sums <= .845, .715, .989.
   (b) d1 >= 3, and d >= 4 or no other direction: v <= tr + t r^(l-1)/4 [the first border ratio after shift one is <= 4/27, so the rest is
       <= (4/27)(4/3) < 1/4; a constant tail is <= 1/4]; the other common words begin with y and end with T (not constant), first shift >= 3:
-      <= .2144; a, b <= .2144. Sums <= .955, .843, .828.
+      <= .2145; a, b <= .2145. Sums <= .955, .843, .829.
   (c) d = 3: period 3, Pi = weight of a period <= 1/8; shifts in residue classes mod 3 except possibly at l-1 (agreement in two places fixes a
       3-periodic word), weight there <= Pi^2 (a and b then differ only at shift l-1).
-      v <= tr/(1-Pi r^3) + r^(l-1)/64, other <= (r^2/4)/(1-Pi r^3) + r^(l-1)/64, a, b <= Pi r^3/(1-Pi r^3) + r^(l-1)/64. Sums <= .977, .811, .728.
+      v <= tr/(1-Pi r^3) + r^(l-1)/64, other <= (r^2/4)/(1-Pi r^3) + r^(l-1)/64, a, b <= Pi r^3/(1-Pi r^3) + r^(l-1)/64. Sums <= .978, .811, .728.
   A pure slide can only occur in v and weighs t^j <= 1/8, so "no pure slide" is not needed for twins.
 
-The constants are verified in exact fractions by implib.py [COMPUTER] (its assertion ending in `or True` is vacuous; the real check is r^l <= 1.15).
+The constants are verified in exact fractions by implib.py [COMPUTER]; the radius check r^l <= 1.15 is included.
 The constants were also checked by an independent exact recomputation and the case split exhaustively; a random search over about 1.56 million pair-law combinations, `l = 7..12`, gave largest sums `.912 (d = 3), .678, .680, .548 (no shift one)`. [COMPUTER: `scripts/implib.py`]
 
 ---
@@ -813,7 +813,7 @@ SHA-256 of the certificate scripts:
     c0run.py        b0444f69987c87bc91c2857b039f444a565f1705be9b95a606a15e2cc5b2be3e
     fairC0.py       5d4db206be03a4368ae0d95cb2fbd8a75bf50b08dd6372f30686e323e73ec6c2
     constshort.py   1a6ee82ca0d1873ebf7062d1fd660e69f09fbad4b674cfd3a78abfc2a17f2730
-    implib.py       87ea611c2d2bf99c808bd08b9bafb7e3fb4679b55bbf07fcfd58d2784dc1186c
+    implib.py       bcad9a9d96e28d8b6ce3fe5ce9c0b13c04ca0014c64cec883b41154f9b7f75a9
 
 **What is by hand and what is computer-certified, by class.**
 * Sections 3, 4, 5, 6, 9: by hand (numbers in 5 are also checked in exact fractions).
