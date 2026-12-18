@@ -20,7 +20,6 @@ P7. N2at: if al=be=0 then x12=x21=0, a=b; otherwise X^(m-1),.. are not counted. 
 P8. S22, F=(1-w)^2 v_ov, om=(tr)^i, v1=p t^(g-i) r^(g+1-i), o=om v1.  Group j of F runs through o^(j-1)v1 * (1, 1-2om, (1-om)^2); groups do not interleave beyond one
     step because g+1>i.  So -v1 <= F_[n] <= v1 and F_[n] <= v1((1-om)^2+o) for n>=g+1.  H=F/G0: |H_[n]| <= v1/(1-al-be), so H_[n] <= F_[n]+(al+be)v1/(1-al-be).
     R/G0 = (1-w) - H - (1-w)k z^(n0+mu-1)s/G0 + (1-w)2x11x22/G0 - w x11/G0.
-Condition (A) of the note (Psi/G0 >= 0) is not used in the proof of Lemma E: only the upper bound Y is.
 """
 from fractions import Fraction as F
 import math,sys
@@ -54,7 +53,7 @@ def classes(h,t,l=None):
     c['N1x']=(K3,K3h,D/3+K3*t,D*D/18+2*D/3*K3*t,f*D+K3,K3*t,t*(f*Dh+K3))
     c['N1a']=(K3,K3h,f*DT+K3*t,2*DT*DT/3+2*f*DT*K3*t,h*DT*W+K3,K3*t,t*(DT*W+K3))
     c['N1t']=(Kt,Kt/h if h else o,DT+Kt*t,2*DT*Kt*t,ctail(h,t,l)*h+Kt,Kt*t,t*(ctail(h,t,l)+Kt))
-    th=t*D*W+h**3*t; v=f*D+h**3*t; c['N2a']=(v,f*Dh+kv,t*D/3+h**3*t*t,(t*D/3)**2/2+2*t*D/3*h**3*t*t,th,t*v,t*th)   # x11 <= th (the note's h*t*D*W+h^3 t is false)
+    th=t*D*W+h**3*t; v=f*D+h**3*t; c['N2a']=(v,f*Dh+kv,t*D/3+h**3*t*t,(t*D/3)**2/2+2*t*D/3*h**3*t*t,th,t*v,t*th)
     v=C1+K4; c['N2at']=(v,F(1,4)+kv,h**3*t*t,o,K4,t*v,t*K4)
     v=f*D3+K4; vs=f*max(h*h*t,C1*h*h)+kv
     c['N2bx']=(v,vs,D/3+K4*t,D*D/18+2*D/3*K4*t,f*D+K4,t*v,t*(f*Dh+K4))

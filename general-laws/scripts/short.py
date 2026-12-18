@@ -88,7 +88,7 @@ def cell(key,info,l,a,b):
     c['R']=Uq(U(C,ev(v,1)+prh)+U(U(K,ev(x22,1)),g)+U(U(C,U(tp[i],rp[i])),ev(x11,1)),sh) if sh>0 else 9*ONE
     c['G']=2*U(U(Ph,rp[l]),U(sum(U(tp[j],rp[j]) for j in range(i)) and S,ONE+U(C,X11+be)+U(K,V+pr)))   # 2 pi r^l sig(r) <= 2 (pi/h) r^l S
     if max(c.values())>=ONE:
-        # i=1, Y0=X T^g X (S22, k'=1): split argument of section 5, inequality divided by h^2 for small n
+        # i=1, Y0=X T^g X (S22, k'=1): split argument of Section 7.5, inequality divided by h^2 for small n
         A,n0,a_,b_=info; Yw=A[i+a_:i+a_+n0]; mu=max(a_,b_); g_=n0-2
         if i==1 and Yw[0]==Yw[-1] and not any(Yw[1:-1]) and g_>=mu+1:
             c1=ONE*6//5; Yc=U(c1,h); rp=solve(Yc)

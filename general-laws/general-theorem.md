@@ -1,11 +1,11 @@
 # Both win probabilities stay below one half, for every letter law
 
-Complete proof of Theorem `thm:alllaws` of *Finite-horizon win probabilities in Litt's game* (`paper/litt-v8.tex`). Notation and identities are those of Sections 3, 4 and 11 of the paper; a label such as `eq:order` is its LaTeX label. Where the paper gives only an outline, or where an auxiliary lemma is not stated there, a short proof is included here. The computer certificates are in `scripts/`; Section 11 lists them and their SHA-256 hashes.
+Complete proof of Theorem `thm:alllaws` of *Finite-horizon win probabilities in Litt's game*. Notation and identities are those of Sections 3, 4 and 11 of the paper; a label such as `eq:order` is its LaTeX label. Where the paper gives only an outline, or where an auxiliary lemma is not stated there, a short proof is included here. The computer certificates are in `scripts/`; Section 11 lists them and their SHA-256 hashes.
 
 **Markers used throughout.**
 * **[HAND]** the argument is complete on paper and can be checked line by line.
 * **[COMPUTER]** the step is a finite verification by a script with exact rational arithmetic, fixed-point integers or outward rounding; Section 11 says what the script certifies and how to run it.
-* **[V8]** the step is an identity or lemma of `litt-v8.tex`, cited by its label.
+* **[PAPER]** the step is an identity or lemma of the paper, cited by its LaTeX label.
 
 ---
 
@@ -19,7 +19,7 @@ and equal probability, p(A) = p(B). Then for every n
 
 where p_A(n) = P(N_A > N_B), p_B(n) = P(N_B > N_A), and N_A, N_B count the occurrences (overlaps allowed) in a string of length n.
 
-This is Theorem `thm:alllaws` of `litt-v8.tex`. The restriction `l >= 2` is necessary: for `l = 1` and a two-letter alphabet with `p_x = p_y = 1/2`, `A = x`, `B = y` gives `p_A(1) = p_B(1) = 1/2`. Every argument below uses `l >= 2`.
+This is Theorem `thm:alllaws` of the paper. The restriction `l >= 2` is necessary: for `l = 1` and a two-letter alphabet with `p_x = p_y = 1/2`, `A = x`, `B = y` gives `p_A(1) = p_B(1) = 1/2`. Every argument below uses `l >= 2`.
 
 ---
 
@@ -31,12 +31,12 @@ We take the weights of the paper with `gamma = 1`, so weights are probabilities.
 
     a = o_AA,  b = o_BB,  u = o_AB (A then B),  v = o_BA (B then A).
 
-The common word of an overlap is the shared part (a border, if `X = Y`). The combinations used are those of Section 3 of `litt-v8.tex`:
+The common word of an overlap is the shared part (a border, if `X = Y`). The combinations used are those of Section 3 of the paper:
 
     L = 1-z,   S = pi z^l,   R = 1+a+b-u-v,   J = 1-a+b,   J' = 1+a-b,   P = a+ab-uv,
     E = 1+a+b+ab-uv,   G = 1+a+b+2ab-2uv = J+2P,   D = LE+S(1+R),   D_0 = L+2S.
 
-**Hit series.** `U, V` (next hit by the same word), `Z = F_AB F_BA` (two changes of word), `H` (`eq:H`: `H-1 = ZH+UVH(H-1)`), `x = UH`, `y = VH`, `K_0 = H/(1-xy)`. All of `U, V, Z, H-1, x, y` have nonnegative coefficients [V8, Section 3]. We use the identities
+**Hit series.** `U, V` (next hit by the same word), `Z = F_AB F_BA` (two changes of word), `H` (`eq:H`: `H-1 = ZH+UVH(H-1)`), `x = UH`, `y = VH`, `K_0 = H/(1-xy)`. All of `U, V, Z, H-1, x, y` have nonnegative coefficients [PAPER, Section 3]. We use the identities
 
     DU = LP+SR,   D(U-V) = L(a-b)                                  (`eq:du`)
     C_0 := D(1+UV-Z) = LG+2SR                                      (`eq:C`)
@@ -46,24 +46,24 @@ The common word of an overlap is the shared part (a border, if `X = Y`). The com
 
 where the last equality uses `G DU - P C_0 = SRJ`. Here `[z^n] M_B = 1-2p_B(n)`, so `M_B > 0` means `p_B(n) < 1/2` for every `n`. Exchanging the players turns `J` into `J'` and `y` into `x` and leaves `E, R, G, D, C_0, K_0` unchanged; `M_A` is `M_B` with these replacements.
 
-We also use the denominator `T` of Proposition `prop:refined` of `litt-v8.tex`, renamed `T~` here because `T` is also used for a letter:
+We also use the denominator `T` of Proposition `prop:refined` of the paper, renamed `T~` here because `T` is also used for a letter:
 
     T~ := D(1-Z-UV),    F := (G-2PV)/T~,    M_B = F + 2S (R/T~)(J/Q) V (H-1),
     R/T~ = (R/C_0)(1+2UV/(1-Z-UV)),    F = G/C_0 + 2S (R/C_0)(J/T~) V.
 
-These are the formulas of `prop:refined` with `Q = C_0-2DUy`, `C_0=D(1-Z+UV)`, `y=VH` and `G DU - P C_0 = SRJ`. Likewise `F_A := (G-2PU)/T~` is `F` with the players exchanged.
+These are the formulas of `prop:refined` with `Q = C_0-2DUy`, `C_0=D(1-Z+UV)`, `y=VH` and `G DU - P C_0 = SRJ`. Its proof uses only `eq:order`, `eq:margin`, `eq:H` and `G DU - P C_0 = SRJ`, so it is purely algebraic and holds for every law. Likewise `F_A := (G-2PU)/T~` is `F` with the players exchanged.
 
-**Partial sums at a radius.** For `r > 1` and a series `f` put `f_[n] = sum_{j<=n} f_j r^j`. In inequalities between numbers a polynomial stands for its value at `r`. Sums "at 1" are values at `z = 1`. We use the identity `[z^n] f/(1-z/r) = r^{-n} f_[n]` and the product rule (`eq:prod` of `litt-v8.tex`):
+**Partial sums at a radius.** For `r > 1` and a series `f` put `f_[n] = sum_{j<=n} f_j r^j`. In inequalities between numbers a polynomial stands for its value at `r`. Sums "at 1" are values at `z = 1`. We use the identity `[z^n] f/(1-z/r) = r^{-n} f_[n]` and the product rule (`eq:prod` of the paper):
 
     (fh)_[n] = sum_{m=0}^n f_m r^m h_[n-m].
 
 In particular, if `f >= 0` and `h` has nonnegative partial sums, so has `fh`.
 
-**Root lemma (the general-law form of the proof of `lem:onerad`).** Let `c > 0`, `r > 1` and `r >= 1 + 2 pi c r^l`. Then `(1-z/r)/(1-z+2 pi c z^l) >= 0`.
+**Root lemma (the general-law form of the proof of `lem:onerad`).** Let `c > 0`, `r > 1` and `r >= 1 + 2 pi c r^l`. Then `(1-z/r)/(1-z+2 pi c z^l) > 0` (every coefficient positive).
 
 *Proof.* Put `D_c = 1-z+2 pi c z^l` and `e_n = [z^n] 1/D_c`. Then `e_0 = 1`, `e_n = e_{n-1}` for `1 <= n < l`, and `e_n = e_{n-1} - 2 pi c e_{n-l}` for `n >= l`. We show `e_n > e_{n-1}/r` by induction. For `n < l` this is `1 > 1/r`. For `n >= l` the induction hypothesis gives `e_{n-l} < r^{l-1} e_{n-1}`, hence `e_n > (1-2 pi c r^{l-1}) e_{n-1} >= e_{n-1}/r` by the hypothesis on `r`. Thus `(1-z/r)/D_c` has coefficients `e_n - e_{n-1}/r > 0`. QED
 
-**Lemma `lem:divide`.** Let `A_1, B_1 >= 0` be polynomials without constant term and `B_1(r) < 1`. Let `m <= F_[n] <= M` for all `n`, with `M >= 0` and `A_1(r) M <= m(1-B_1(r))`. Then the partial sums of `F/(1+A_1-B_1)` lie in `[0, M/(1-B_1(r))]`. This is Lemma `lem:divide` of `litt-v8.tex`; with `F = 1` it gives: if `N = 1+X-Y` with `X, Y >= 0` and `X(r) M < 1`, `M = 1/(1-Y(r))`, then the partial sums of `1/N` lie in `[1-XM, M]`.
+**Lemma `lem:divide`.** Let `A_1, B_1 >= 0` be polynomials without constant term and `B_1(r) < 1`. Let `m <= F_[n] <= M` for all `n`, with `M >= 0` and `A_1(r) M <= m(1-B_1(r))`. Then the partial sums of `F/(1+A_1-B_1)` lie in `[0, M/(1-B_1(r))]`. This is Lemma `lem:divide` of the paper; with `F = 1`, `A_1 = X`, `B_1 = Y` (`X, Y >= 0` without constant term, `Y(r) < 1`), it gives: if `X(r) M < 1` and `M = 1/(1-Y(r))`, then the partial sums of `1/N` for `N = 1+X-Y` lie in `[1-XM, M]`; the lower bound `1-XM` comes from the recurrence in the proof.
 
 **Lemma C (criterion for `E`).** Put `T = a+b+ab+uv` at `r` and suppose `uv < 1`. Let `f` be a polynomial with `f(0) = 1`, and let `f^-` be the sum of `|f_j| r^j` over its negative coefficients. If `T+f^- <= 1`, then `(f/E)_[n] >= 0` for all `n`.
 
@@ -175,8 +175,7 @@ sums at a radius r where the enlarged D_0 is nonpositive.
 **Lemma E.** Let C0 = L G0 + 2S Psi with G0(0) = 1, let Y^ > 0 and r >= 1 + 2 pi Y^ r^l. If the partial sums at r of Psi/G0 are at most Y^, then
 (1-z/r) G0/C0 >= 0, and f/C0 >= 0 for every f whose partial sums of f/G0 at r are >= 0.
 
-*Proof.* With D_Y = L+2SY^, the root lemma gives (1-z/r)/D_Y >= 0, and C0 = G0 D_Y (1-(2S/D_Y)(Y^-Psi/G0)). The series (Y^-Psi/G0)/(1-z/r) is >= 0
-by hypothesis (`eq:rule`), so (2S/D_Y)(Y^-Psi/G0) = 2S·[(1-z/r)/D_Y]·[(Y^-Psi/G0)/(1-z/r)] >= 0 has no constant term and 1 minus it has an inverse
+*Proof.* With D_Y = L+2SY^, the root lemma gives (1-z/r)/D_Y >= 0, and C0 = G0 D_Y (1-(2S/D_Y)(Y^-Psi/G0)). The series `(Y^-Psi/G0)/(1-z/r)` is >= 0 by hypothesis (the identity `[z^n] f/(1-z/r) = r^{-n} f_[n]` of Section 2), so `(2S/D_Y)(Y^-Psi/G0) = 2S·[(1-z/r)/D_Y]·[(Y^-Psi/G0)/(1-z/r)] >= 0` has no constant term and 1 minus it has an inverse
 >= 0. Multiply: f/C0 = [(f/G0)/(1-z/r)]·[(1-z/r)/D_Y]·[1/(1-...)]. QED
 
 Only the upper bound on the partial sums of `Psi/G0` is used; no lower bound is needed.
@@ -310,7 +309,7 @@ borders are constant, b(1) <= q^m(1-q^m) <= 1/4 (proof of Lemma 1). Then b(r) <=
 b = zeta'+...+zeta'^k, k >= 3, and e >= l-1 >= 6 (or g = h = 0). Multiply also by 1-zeta':
 
     (1-zeta)(1-zeta')G = 1 + zeta zeta' + zeta' Y - (1+zeta) zeta'^(k+1) - Y =: N.
-Here `N = 1+X-Y_1` with `X = zeta zeta' + zeta' Y` and `Y_1 = (1+zeta) zeta'^(k+1) + Y >= 0`; the division lemma of Section 2 gives partial sums of `1/N` in `[.860, 1.024]`, and `1/N = 1` up to degree 2.
+Here `N = 1+X-Y_1` with `X = zeta zeta' + zeta' Y` and `Y_1 = (1+zeta) zeta'^(k+1) + Y >= 0`; here `Y(r) <= S(r)(1+2 sigma/(1-sigma)) + 2 rho^12 <= .0157`, so `Y_1(r) <= .0225`, `M <= 1.024` and `1 - X M >= .8610` at `l = 7`. The division lemma of Section 2 gives partial sums of `1/N` in `[.860, 1.024]`, and `1/N = 1` up to degree 2.
     (i)   (1-zeta)(1-zeta') = 1-zeta-zeta'+zeta zeta'. Degrees 0, 1, 2: 1, 1-rho, 1-rho-sigma > .23. From degree 3 on: >= .860(1+rho sigma) - 1.024(rho+sigma) >= .18.
     (ii)  (1-zeta)(1-zeta')R = 1 - zeta zeta' - zeta^e(1-zeta') - (1-zeta)zeta'^(k+1) - (1-zeta)(1-zeta')h,   R/G >= .65.
     (iii) (1-zeta)(1-zeta')J' = 1 - 2 zeta' + zeta zeta' - S(1-zeta') + (1-zeta)zeta'^(k+1),   J'/G >= .31.
@@ -541,7 +540,7 @@ S11: th <= t/((1-ht)(1+t)) + k (s has two terms when the first overlap shift, of
 N1t: th <= h^(m-1)t(1+...+h^(m-1)) + ..., at most .385 + ....
 Write `D = max(h^2 t, h^2/4)`, `D3 = max(h^3 t, 4h^3/27)` and `W = max((4/3) max(t, h/4), 2/(3 sqrt 3))`. Before the proofs we record one structural fact.
 
-*L4 (T-runs in a counted (2,2) block).* Take a counted overlap shift with `lam >= al+i` and `mu >= be+i`. In the cyclic period the two T-runs are maximal, so they are either disjoint or identical. If disjoint, the block contains `T^(lam+mu)`, so `c_d/t^i <= (letters of the block) t^i`; if identical, the run has length at least `mu+i`, so `c_d/t^i <= (letters) t^mu (other T's of the block)`. In the identical case with `al = be = 0`, a block `X^a T^r` would force either `mu = 0` (not (2,2)) or `Y0` to be a palindrome with `al = be` (hence `a = b`). Thus a (2,2) block with at least two letters has `c_d/t^i <= D`, and one with at least three letters has `c_d/t^i <= D3`.
+*L4 (T-runs in a counted (2,2) block).* Here `mu = max(al,be)` as in Section 7.2. Take a counted overlap shift with `lam >= al+i` and `mu >= be+i`. In the cyclic period the two T-runs are maximal, so they are either disjoint or identical. If disjoint, the block contains `T^(lam+mu)`, so `c_d/t^i <= (letters of the block) t^i`; if identical, the run has length at least `mu+i`, so `c_d/t^i <= (letters) t^mu (other T's of the block)`. In the identical case with `al = be = 0`, a block `X^a T^r` would force either `mu = 0` (not (2,2)) or `Y0` to be a palindrome with `al = be` (hence `a = b`). Thus a (2,2) block with at least two letters has `c_d/t^i <= D`, and one with at least three letters has `c_d/t^i <= D3`.
 
 **Proofs of the class bounds** (the same bounds are encoded in `scripts/uniform.py`; sums at z = 1; h = 1-t, k = kappa t^mu/h; "letter" = letter != T):
 * P0. (m+1)h t^m <= h(1+..+t^m) <= 1; m h t^m <= (m/(m+1))^(m+1) < 1/e; m h t^(2m) < 1/(2e); (m+1)/2 · h t^(2m) <= 4/27 (m = 1 is the worst).
@@ -562,7 +561,7 @@ Write `D = max(h^2 t, h^2/4)`, `D3 = max(h^3 t, 4h^3/27)` and `W = max((4/3) max
 * P8. S22, F = (1-w)^2 v_ov, om = (tr)^i, v1 = p t^(g-i) r^(g+1-i), o = om v1. Group j of F runs through o^(j-1) v1·(1, 1-2om, (1-om)^2); groups do not
   interleave beyond one step because g+1 > i. So -v1 <= F_[n] <= v1, and F_[n] <= v1((1-om)^2+o) for n >= g+1. H = F/G0: |H_[n]| <= v1/(1-al-be), so
   H_[n] <= F_[n] + (al+be)v1/(1-al-be). R/G0 = (1-w) - H - (1-w)k z^(n0+mu-1)s/G0 + (1-w)2x11x22/G0 - w x11/G0.
-  In the certified cells the scripts check `d = t(r-1)r^(l-1)/h < 1`, hence `tr < 1` and `om = (tr)^i <= 1`. (In P8, F and H are local names; al, be denote the values alpha, beta at r.)
+  In the certified cells the scripts check `2 Y^ pi r^l r^(l-1) t/h < 1`; since `r-1 <= 2 Y^ pi r^l (1+10^-8)`, this gives `tr < 1` and `om = (tr)^i <= 1`. (For `i = 1` in S22, `d` is not checked separately, but the `i1 small n` bound gives `d < 1`.) (In P8, F and H are local names; al, be denote the values alpha, beta at r.)
 
 **Radius.** pi <= max_{2<=j<=l-1} t^(l-j) h^j, with an extra factor (l-2)^(l-2)/(l-1)^(l-1) for j = l-1 (the other letters are then not all equal,
 else a = b). r solves r = 1+2 pi Y^ r^l. For the run "all l >= 41" one uses y >= exp(2 l pi Y^ y) >= r^l, with l pi and pi/h bounded by functions
@@ -671,7 +670,7 @@ The last one gives nonnegative partial sums of `(1+a-b)/E` (Lemma C). For `(1-a+
 Partial sums of the numerator lie in `[.480, 1.2124]`; `(b+zeta uv)·1.2124 <= .282 < .441 <= .480(1-.081)`. Lemma `lem:divide` applies.
 *Both alternate, on different pairs.* c_A+c_B <= 1/4, so a+b <= .3510, ab <= .023; common words have length 1, so u, v <= .119. All three sums are < .75.
 
-### 9.4 End of proof  [V8, HAND]
+### 9.4 End of proof  [PAPER, HAND]
 
 In all cases the test of `prop:test` holds at `r`, and the partial sums of `(1 -+ (a-b))/E` are nonnegative (Lemma C, or Section 9.3). Hence Lemma T gives `R/D > 0`, `G/C_0 > 0`, `R/C_0 >= 0`, and both `(1 -+ (a-b))/D >= 0`. By the definitions, `J/Q = (J/D) K_0 >= 0` and `J'/Q = (J'/D) K_0 >= 0`; `eq:margin` and the reduction of Section 3.1 then give `M_B > 0` and `M_A > 0`. QED
 
@@ -716,7 +715,7 @@ S = c^2 z^4. With s = 1+c z^2 and x = z s,
     D = (1-hx)(1-(1-h)x).    So 1/D = sum e_n x^n,   e_n = sum_(i+j=n) h^i (1-h)^j,   and e_(n+2) >= c e_n.
 
 (1+c z^2)/D >= 0 is clear. (1-c z^2)/D >= 0 since e_(n+2) x^(n+2) >= c z^2 e_n x^n coefficientwise (x^2 >= z^2). These are the two quotients
-(1 -+ (a-b))/D. QED (At `h = 1/2` this is the exceptional pair of Section 10, `D = eta^2`.)
+(1 -+ (a-b))/D. QED (At `h = 1/2` this is the exceptional pair of `sec:short` / `eq:last`, `D = eta^2`.)
 
 ### 10.2 Two letters, equal counts (the coin, extended to any alphabet)  [HAND, COMPUTER]
 
@@ -739,8 +738,8 @@ Here p_x = p_y = p <= 1/2.
 * **Constant word** (x^l against a word over {x,y}; l = 2..6, and in fact every l). Put q = 1/p >= 2 and count strings with letters x, y of weight 1 (the counting normalization with L = 1-qz); the same argument then works for real q >= 2:
   J/T~ - 1 = [(q-2)zW/D + 2zb/D + 2Z]/(1-Z-UV) >= 0 (here a = A_* = z+...+z^(l-1), W = 1+a+b), and
   z(1-z) - DU = z(a-z-b) + (zb-S)(a-g) + zg(b-h) + Sh + (1-z)gh + (q-2)zP   (g, h the two cross-overlap polynomials, longer first);
-  for b = 0 the right side is (z^2-S)(a-z^(l-1)) + S(g-z^(l-1)) + (q-2)za. All terms have nonnegative partial sums for real q >= 2 (g >= z^(l-1) for
-  every real q >= 2: b = 0 with B binary forces different end letters of B). Hence `D_* = DU/z` has constant term one and `1 - D_*/(1-z)` has nonnegative partial sums; geometric expansion gives `1/D_* > 0`. Thus `F = (P/z + z^(l-1) R J/T~)/D_* > 0`, `R/T~ > 0`, and `M_B = F + 2S(R/T~)(J/Q)V(H-1) > 0`.
+  for b = 0 the right side is (z^2-S)(a-z^(l-1)) + S(g-z^(l-1)) + (q-2)za. All terms have nonnegative cumulative sums (at r = 1) for real q >= 2 (g >= z^(l-1) for
+  every real q >= 2: b = 0 with B binary forces different end letters of B). Hence `D_* = DU/z` has constant term one and `(1-z) - D_*` has nonnegative cumulative sums (at r = 1); equivalently `psi = 1 - D_*/(1-z)` has nonnegative coefficients and no constant term, so `1/D_* = (1/(1-z)) * 1/(1-psi) > 0`. Thus `F = (P/z + z^(l-1) R J/T~)/D_* > 0`; also `1/D > 0` (the circle factor `1/(1-z)` for the weight-one letter `y`) and `J/Q >= 1` by Section 5.1 (`p <= 1/2`), hence `R/T~ > 0` and `M_B = F + 2S(R/T~)(J/Q)V(H-1) > 0`.
   For A: from the two expressions of Q one gets **M_A - M_B = 2S (R/D)(a-b) H/Q** (exact identity; it is `2(W_B - W_A)` by `eq:order`), and 1/D >= 0,
   R >= 1, a-b >= 0 coefficientwise (each shift of B weighs p^j as in a), so M_A >= M_B > 0.
   (This covers the four exceptions 000/011, 000/110, 0000/0111, 0000/1110 and their complements, where the C0 signs fail.)
@@ -804,17 +803,17 @@ The scripts are in `scripts/` next to this document. Python scripts use exact fr
 
 SHA-256 of the certificate scripts:
 
-    uniform.py      48ae208ba54b4205b4b413cc277fa113ba542769d4f02fcfa7b73b9871eaa5e7
-    short.py        1c13891ac098cb9b01e1c86ecde0065517a0a64aa026b0bead398eb72dd57d5d
+    uniform.py      884454005a53e04837f066eef428e7e515e242f91c37686253c9008104d6cd1d
+    short.py        81b4fb653bc809bee6547e3ff2cc183e642dda6487ad7587981c2976576e063e
     bb.c            0e1309fdf89f24af9fd13011ef987caf70c37573d18450880ccd1833cfee50dd
     cert56.py       481d1ef9daca6e8694d7a510cf26c8dc0fb89a0f3c430575f00bb3533dd4fc5e
     tmcert.py       2a6c99101c2b469e4c4d1fa5f35c04169dda73f60575d0c706d177c381c3d50d
     ivcert.py       e991fd34256f68c4d130a9a72977d0fd7ab6ea03d74a9932ff5103bb84dcdc3b
     tmrun.py        583fb6f5d10099614fd63005822b4bc32bb3841f346bfe695730c4bfcd4d69c1
-    c0run.py        ae3a0802076270a950c8325ebb0855535f68bfd7b9c8a000611a4b4b3d068744
+    c0run.py        b0444f69987c87bc91c2857b039f444a565f1705be9b95a606a15e2cc5b2be3e
     fairC0.py       5d4db206be03a4368ae0d95cb2fbd8a75bf50b08dd6372f30686e323e73ec6c2
-    constshort.py   73bbc53d1519e37e4f77be984c3a4b6e3814328b83c362eb8029f55df083daea
-    implib.py       e1d244d22096dc670f98242a22bc8491a71412fc8661dc1781f188d10b10c2cb
+    constshort.py   1a6ee82ca0d1873ebf7062d1fd660e69f09fbad4b674cfd3a78abfc2a17f2730
+    implib.py       87ea611c2d2bf99c808bd08b9bafb7e3fb4679b55bbf07fcfd58d2784dc1186c
 
 **What is by hand and what is computer-certified, by class.**
 * Sections 3, 4, 5, 6, 9: by hand (numbers in 5 are also checked in exact fractions).

@@ -1,4 +1,4 @@
-# item 2: A=x^l, B with at least two letters other than x, l=2..6. exact fractions.
+# A=x^l, B with at least two letters other than x, l=2..6. exact fractions.
 from fractions import Fraction as F
 P={2:F(1,3),3:F(3464,10000),4:F(3635,10000),5:F(3777,10000),6:F(3895,10000)}
 # P_l >= C/(1+C), C^l = (l-1)^(l-1)/l^l : check  (P/(1-P))^l >= (l-1)^(l-1)/l^l

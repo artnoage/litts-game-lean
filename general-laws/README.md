@@ -1,14 +1,14 @@
 # General letter laws: both win probabilities stay below one half
 
 This directory contains a complete proof of Theorem `thm:alllaws` of the paper
-*Finite-horizon win probabilities in Litt's game* (`paper/litt-v8.tex`):
+*Finite-horizon win probabilities in Litt's game*:
 
 > Let the letters be independent with any common law on a finite alphabet, with all letter
 > probabilities positive. Let `A != B` be words of equal length `l >= 2` and equal probability
 > `p(A) = p(B)`. Then `p_A(n) < 1/2` and `p_B(n) < 1/2` for every `n`.
 
 The proof is in [general-theorem.md](general-theorem.md). Labels such as `eq:order`,
-`prop:test`, `thm:alllaws` refer to the LaTeX labels of `litt-v8.tex`. Lemmas that the paper
+`prop:test`, `thm:alllaws` refer to the LaTeX labels of the paper. Lemmas that the paper
 states only in outline, or that are needed here in a general-law form, are proved in the
 document. No step relies on the finite-horizon uniform theorem except where explicitly stated
 for the fair coin at bias `1/2`.
@@ -58,6 +58,6 @@ The classification of a pair is in Section 4. The classes are:
 - **short lengths:** Section 10, with the certificates listed above.
 
 The weighted circle formula and the denominator identities are taken from Sections 3 and 4 of
-`litt-v8.tex`. The three short auxiliary facts that the paper states only as an outline or
+the paper. The three short auxiliary facts that the paper states only as an outline or
 does not state in this form -- the root lemma, the `E`-criterion (Lemma C), the transfer from
 `E` to `D` and `C_0` (Lemma T) -- are proved in Section 2.

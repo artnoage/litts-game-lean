@@ -1,4 +1,4 @@
-# item 1: coin pairs left over by the one-point test: G,R,1-a+b,1+a-b over C0 positive (dominant root certificate, tmcert.py), on the ranges of tmrun.py
+# coin pairs left over by the one-point test: G,R,1-a+b,1+a-b over C0 positive (dominant root certificate, tmcert.py), on the ranges of tmrun.py
 from tmcert import *
 from ivcert import ov,pm,pa,binpow
 import multiprocessing

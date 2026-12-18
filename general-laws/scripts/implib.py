@@ -1,5 +1,5 @@
 import math
-# Section 7: impure slides with a shift-one cross overlap, l>=7, exact fractions
+# Section 8: impure slides with a shift-one cross overlap, l>=7, exact fractions
 from fractions import Fraction as F
 # pi bound: max(2^-l, (l-2)^(l-2)/l^l, m=1 term); l*pi <= 7/128 for l>=7
 for l in range(7,200):
