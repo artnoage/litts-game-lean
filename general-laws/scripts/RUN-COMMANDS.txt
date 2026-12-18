@@ -1,0 +1,15 @@
+Certificate commands (run from this scripts/ directory):
+
+python3 uniform.py 9 40 100 > uniform.out
+python3 short.py 4,5,6,7 > short4-7.out
+python3 short.py 8 > short8.out
+gcc -O2 bb.c -o bb && ./bb 3 > bb_3.txt
+./bb 4 > bb_4.txt
+./bb 5 > bb_5.txt
+./bb 6 > bb_6.txt
+python3 cert56.py > cert56_final.out
+python3 tmrun.py > tmrun_final.out
+python3 c0run.py > c0run.out
+python3 fairC0.py > fairC0.txt
+python3 constshort.py
+python3 implib.py

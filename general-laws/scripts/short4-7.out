@@ -1,0 +1,4 @@
+l 4 slide patterns 13 classes a!=b 4 cells 170 ALL (0,1) OK [] {'J': 0.5098, 'R<i': 0, 'R': 0.6557, 'G': 0.3499}
+l 5 slide patterns 60 classes a!=b 22 cells 888 ALL (0,1) OK [] {'J': 0.747, 'R<i': 0.3154, 'R': 0.9882, 'G': 0.3958}
+l 6 slide patterns 257 classes a!=b 70 cells 2800 ALL (0,1) OK [] {'J': 0.286, 'R<i': 0.2837, 'R': 0.9957, 'G': 0.2395, 's Y': 0.8699, 's J': 0.2354, 's n<N': 0.4315, 's n>=N': 0.3859}
+l 7 slide patterns 1127 classes a!=b 206 cells 8240 ALL (0,1) OK [] {'J': 0.7187, 'R<i': 0.2798, 'R': 0.9783, 'G': 0.1801, 's Y': 0.8371, 's J': 0.0905, 's n<N': 0.2093, 's n>=N': 0.137}

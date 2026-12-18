@@ -1,0 +1,25 @@
+aab/bcb boxes 27
+aab/cac boxes 29
+aab/cbc boxes 20
+aab/cdc boxes 25
+aba/acc boxes 29
+aba/bac boxes 8
+aba/bbc boxes 27
+aba/bcb boxes 38
+aba/bcc boxes 20
+aba/cab boxes 4
+aba/cac boxes 45
+aba/cbb boxes 27
+aba/cbc boxes 28
+aba/cca boxes 29
+aba/ccb boxes 20
+aba/ccd boxes 25
+aba/cdc boxes 34
+aba/cdd boxes 25
+abb/aca boxes 29
+abb/cac boxes 23
+abb/cbc boxes 29
+abb/cdc boxes 27
+abc/bab boxes 9
+abc/bcb boxes 6
+l=3 patterns 46 (skipped: same letter l-1 times in both 9, a=b 101, pure slides 0) impure slides included 6 crude 22 branch-and-bound 24 boxes 583 FAILED 0; worst crude value 0.6050 aba/abc

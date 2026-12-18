@@ -1,0 +1,18 @@
+  l 4 [('0011', '0101')] not certified: 0.3564 to 0.6436
+  l 4 [('0011', '1010')] not certified: 0.3564 to 0.6436
+  l 4 [('0101', '0110')] not certified: 0.3135 to 0.6523
+  l 4 [('0101', '1001')] not certified: 0.3477 to 0.6865
+  l 4 [('0101', '1100')] not certified: 0.3564 to 0.6436
+  l 4 [('0110', '1001')] not certified: 0.3521 to 0.6479
+  l 4 [('0110', '1010')] not certified: 0.3135 to 0.6523
+  l 4 [('1001', '1010')] not certified: 0.3477 to 0.6865
+  l 4 [('1010', '1100')] not certified: 0.3564 to 0.6436
+l 4 pairs 9 classes 9 certified intervals 228 classes with a remaining range 9
+  l 5 [('01001', '01010')] not certified: 0.4453 to 0.6919
+  l 5 [('01010', '10001')] not certified: 0.5234 to 0.6406
+  l 5 [('01010', '10010')] not certified: 0.4453 to 0.6919
+  l 5 [('01101', '10101')] not certified: 0.3081 to 0.5547
+  l 5 [('01110', '10101')] not certified: 0.3594 to 0.4766
+  l 5 [('10101', '10110')] not certified: 0.3081 to 0.5547
+l 5 pairs 54 classes 54 certified intervals 1064 classes with a remaining range 6
+l 6 pairs 274 classes 225 certified intervals 1966 classes with a remaining range 0
