@@ -1,4 +1,8 @@
-import Litt.Laws
+module
+
+public import Litt.Laws
+
+@[expose] public section
 
 /-!
 # Winning by a margin: target statements (step 5)

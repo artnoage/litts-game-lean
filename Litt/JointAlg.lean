@@ -1,6 +1,10 @@
-import Litt.PartA
-import Litt.PartC
-import Litt.Joint
+module
+
+public import Litt.PartA
+public import Litt.PartC
+public import Litt.Joint
+
+@[expose] public section
 
 /-! The algebraic half of the joint exchangeability theorem.
 Indices `(i, j) : ℤ × ℤ` are the two counts. -/
@@ -74,6 +78,5 @@ theorem joint_symm (a u v S : PowerSeries ℝ) (ha : constantCoeff a = 0) (hu : 
       linear_combination k1 - k2) i j
   exact sub_eq_zero.1 h0
 
-#print axioms joint_symm
 
 end Litt

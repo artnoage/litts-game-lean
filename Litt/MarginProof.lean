@@ -1,5 +1,9 @@
-import Litt.Final
-import Litt.Margin
+module
+
+public import Litt.Final
+public import Litt.Margin
+
+@[expose] public section
 
 /-!
 # Winning by a margin: proofs of `LawExcess`, `LawConvex`, `MarginLarge`
@@ -430,8 +434,5 @@ example (α : Type) [Fintype α] [DecidableEq α] (hq : 3 ≤ Fintype.card α) (
       ≤ ∑ s : Fin n → α, (occ A (List.ofFn s) - occ B (List.ofFn s) - m) :=
   margin_large α hq A B hl hc n m
 
-#print axioms law_excess
-#print axioms law_convex
-#print axioms margin_large
 
 end Litt

@@ -1,4 +1,8 @@
-import Litt.CoinCheck
+module
+
+public import Litt.CoinCheck
+
+@[expose] public section
 
 /-!
 # Lifting the finite checks to inequalities at a real radius

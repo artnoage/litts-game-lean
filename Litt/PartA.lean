@@ -1,5 +1,9 @@
-import Litt.Strings
-import Litt.Algebra
+module
+
+public import Litt.Strings
+public import Litt.Algebra
+
+@[expose] public section
 
 /-! Part A: the score recurrence, from adding one letter (A1) and from adding a whole word (A2). -/
 
@@ -242,6 +246,5 @@ theorem partA2 : PartA2 := by
 
 theorem partA : PartA := partA_of partA1 partA2
 
-#print axioms partA
 
 end Litt

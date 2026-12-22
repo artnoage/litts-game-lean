@@ -1,4 +1,8 @@
-import Litt.Statement
+module
+
+public import Litt.Statement
+
+@[expose] public section
 
 /-! Sanity checks of the definitions in `Statement.lean` on small words. -/
 

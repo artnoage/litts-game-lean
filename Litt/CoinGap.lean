@@ -1,4 +1,8 @@
-import Litt.CoinAlt
+module
+
+public import Litt.CoinAlt
+
+@[expose] public section
 
 /-!
 # The cost of the missing periods

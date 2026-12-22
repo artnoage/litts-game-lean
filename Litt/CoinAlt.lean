@@ -1,4 +1,8 @@
-import Litt.CoinCross
+module
+
+public import Litt.CoinCross
+
+@[expose] public section
 
 /-!
 # An alternating word against a nonalternating word

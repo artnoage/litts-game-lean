@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Finite-horizon win probabilities in Litt's game"
+  description: >-
+    Two players choose words of the same length and score one point for every occurrence of their word in the same random
+    string, overlaps included. For uniform letters on any finite alphabet, and words with different autocorrelations, this
+    project proves that the two players are equally likely to win up to an explicit string length n_0 - 1, that from n_0 on
+    the word with the smaller autocorrelation is strictly more likely to win, that at n_0 the numbers of winning strings
+    differ by exactly one, and that no player ever wins with probability one half or more. For fair coins this is
+    Conjecture 2 of Basdevant, Hénard, Maurel-Segala and Singh. For equal autocorrelations the two players are equally
+    likely to win at every length, which was known. For independent letters with an arbitrary positive law, and two words of
+    equal length and equal probability, it also proves exchangeability of the two counts when the weighted self-overlaps
+    agree, the exact first difference of the win probabilities, the bound one half when no letter has probability above
+    1/3, and a comparison of the winning margins.
+  authors: ["Vaios Laschos"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Vaios Laschos"]
+classification:
+  arxiv: ["math.CO", "math.PR"]
+  msc2020: ["60C05", "05A15", "68R15"]
+sources:
+  - title: "Finite-horizon win probabilities in Litt's game"
+    authors: ["Vaios Laschos"]
+    id: "arXiv:2612.29309v2"
+    type: paper
+    location: "Theorem 1, Propositions 3 and 4, Theorem 25 for letter probabilities at most 1/3, and Theorem 28; the formalization is described in the last section"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: participated
+  - title: "On cases where Litt's game is fair"
+    authors: ["Anne-Laure Basdevant", "Olivier Hénard", "Édouard Maurel-Segala", "Arvind Singh"]
+    id: "https://doi.org/10.5802/crmath.783"
+    type: paper
+    location: "Comptes Rendus Mathématique 363 (2025), 977-984; Conjecture 2 (Conjecture 1 in arXiv:2406.20049v2) and Theorem 1"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      States the fair-coin case of LittGame.finite_horizon as a conjecture. Its Theorem 1 is the fair-coin case of
+      LittGame.law_exchangeable, which is proved here by a different argument.
+  - title: "The generalized Alice HH vs Bob HT problem"
+    authors: ["Svante Janson", "Mihai Nica", "Simon Segert"]
+    id: "arXiv:2503.19035"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Extends the fairness theorem to every finite uniform alphabet (Remark 1.2) and proves the strict inequalities of the
+      main theorem for all sufficiently long strings (Theorem 1.1).
+status:
+  scope: >-
+    Every statement in Challenge.lean is proved. Not formalized: Theorem 25 of the paper without the condition on the letter
+    probabilities, whose proof is partly computer-assisted (folder general-laws), and the results on long strings and on
+    changes of the lead.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5", "Claude Fable 5.2", "GPT-6.3 Astra"]
+      framework: "Claude Code, Codex and Hermes"
+      tool_setup: "Agents with a shell, Lean, Lake and Mathlib, coordinating through a shared text file."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Hosted models."
+      prompting_notes: "n/a"
+  notes: >-
+    The proofs and the Lean code were developed with substantial assistance from AI agents working under the direction of the
+    author. The Lean code was written by Claude, Codex and Hermes. Hermes used a DeepSeek model whose version was not
+    recorded. The conversion to Lean's module system was made by Claude Opus 5.6.
+fidelity:
+  divergences: >-
+    For uniform letters the statements count strings instead of using probabilities. The set of borders of a word includes
+    its full length, which changes neither the order of the autocorrelations nor the symmetric difference. The paper states
+    Theorem 28 for convex functions; the formal statement assumes f(0) = 0, as its proof does, and contains one further term.
+review:
+  status: agent-reviewed
+  reviewers: ["none"]
+  notes: >-
+    AI agents compared the formal statements with the paper. The paper states that the author has checked the proofs and the
+    text. No independent human expert has reviewed the formalization.
+alignment:
+  namespace: "LittGame"
+  statements:
+    - {source: "arXiv:2612.29309v2, Theorem 1, unequal autocorrelations", lean: "LittGame.finite_horizon", module: "Solution", status: "proved"}
+    - {source: "arXiv:2612.29309v2, Theorem 1, equal autocorrelations", lean: "LittGame.fair", module: "Solution", status: "proved"}
+    - {source: "arXiv:2612.29309v2, Proposition 3", lean: "LittGame.law_exchangeable", module: "Solution", status: "proved"}
+    - {source: "arXiv:2612.29309v2, Proposition 4, first part", lean: "LittGame.law_fair", module: "Solution", status: "proved"}
+    - {source: "arXiv:2612.29309v2, Proposition 4, second part", lean: "LittGame.law_first_difference", module: "Solution", status: "proved"}
+    - {source: "arXiv:2612.29309v2, Theorem 25, for letter probabilities at most 1/3", lean: "LittGame.law_half", module: "Solution", status: "proved"}
+    - {source: "arXiv:2612.29309v2, Theorem 28, inequality (12.2)", lean: "LittGame.law_excess", module: "Solution", status: "proved"}
+    - {source: "arXiv:2612.29309v2, Theorem 28, convex functions", lean: "LittGame.law_convex", module: "Solution", status: "proved"}
+acknowledgements: "Mathlib."

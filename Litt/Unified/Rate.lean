@@ -1,4 +1,8 @@
-import Litt.PartD
+module
+
+public import Litt.PartD
+
+@[expose] public section
 
 /-!
 # From circle counts to nonnegative coefficients
@@ -110,7 +114,6 @@ theorem circleRate {D : PowerSeries ℝ} {μ : ℝ}
   dsimp only [Q, H, F] at nQ
   exact nQ
 
-#print axioms circleRate
 
 /-- Lead reduction: if the cut quotient is nonnegative and the partial sums
 of `a - b` at `μ⁻¹` are nonnegative, then `(a - b)/D ≥ 0`. -/
@@ -154,7 +157,6 @@ theorem leadRate {D a b : PowerSeries ℝ} {μ : ℝ}
   have hprod : NN (((a - b) * G) * (H * D⁻¹)) := hAG.mul' hcut
   rwa [heq]
 
-#print axioms leadRate
 
 end Unified
 

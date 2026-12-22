@@ -1,4 +1,8 @@
-import Litt.JointAlg
+module
+
+public import Litt.JointAlg
+
+@[expose] public section
 
 /-! The combinatorial half of the joint exchangeability theorem: the argument of `PartA.lean` with the score
 `N_B - N_A` replaced by the pair of counts `(N_A, N_B)`; then the theorem `LawExchangeable`. -/
@@ -241,6 +245,5 @@ theorem exchangeable_of_sum (p : α → ℝ) (hp : ∑ x, p x = 1) (A B : List �
 theorem lawExchangeable : LawExchangeable := fun α _ _ p hp A B hl hw h n i j =>
   exchangeable_of_sum p hp.sum_eq_one A B hl hw h n i j
 
-#print axioms lawExchangeable
 
 end Litt

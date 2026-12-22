@@ -1,4 +1,8 @@
-import Litt.Laws
+module
+
+public import Litt.Laws
+
+@[expose] public section
 
 /-!
 # A dominance condition for the ordering: target statement (step 6)

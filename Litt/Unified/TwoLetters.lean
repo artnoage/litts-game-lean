@@ -1,6 +1,10 @@
-import Litt.Unified.Rate
-import Litt.Unified.Numerator
-import Litt.Assembly
+module
+
+public import Litt.Unified.Rate
+public import Litt.Unified.Numerator
+public import Litt.Assembly
+
+@[expose] public section
 
 /-!
 # Two letters that avoid both words
@@ -144,7 +148,6 @@ theorem twoLetters {α : Type} [Fintype α] [DecidableEq α]
       · exact use_pair p r hpr hA1 hB1
     · exact use_pair p q hpq hA0 hB0
 
-#print axioms twoLetters
 
 /-- The uniform partial sums needed by `leadRate`: at the radius `q/2` the
 weighted overlap coefficients become `2^{-j}`, and the top differing border wins
@@ -300,7 +303,6 @@ theorem halfPartial {α : Type} [Fintype α] [DecidableEq α]
       exact hzero j (by have := mem_range.mp hj; omega)
     rw [hallzero]
 
-#print axioms halfPartial
 
 end Unified
 

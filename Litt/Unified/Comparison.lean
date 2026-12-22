@@ -1,4 +1,8 @@
-import Litt.Unified.OneRadius
+module
+
+public import Litt.Unified.OneRadius
+
+@[expose] public section
 
 /-!
 # From the paper's one-point overlap bounds to the one-radius condition
@@ -129,7 +133,6 @@ theorem onePoint (a b u v : PowerSeries ℝ) (π ρ pa pb pu pv : ℝ) (l : ℕ)
   · rw [hs]; linarith [(q22 n).2, K2 n]
   · rw [hs]; linarith [(q22 n).1]
 
-#print axioms onePoint
 
 /-- `regularAt`: combine `onePoint` with the one-radius lemma to get
 positivity of `Gser/Cser` and `Rser/Cser` under exactly the `PartD`
@@ -163,7 +166,6 @@ theorem regularAt (a b u v : PowerSeries ℝ) (π ρ pa pb pu pv : ℝ) (l : ℕ
   dsimp only at h
   exact h
 
-#print axioms regularAt
 
 end Unified
 

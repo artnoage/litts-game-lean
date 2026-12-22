@@ -1,4 +1,8 @@
-import Litt.Unified.Kernel
+module
+
+public import Litt.Unified.Kernel
+
+@[expose] public section
 
 /-!
 # Positivity of the common factors
@@ -137,8 +141,6 @@ theorem compare (test : Tests d) (hs : NN d.S)
 
 end Kernel
 
-#print axioms Kernel.both_J
-#print axioms Kernel.compare
 
 end
 end Litt.Unified

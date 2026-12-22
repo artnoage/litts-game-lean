@@ -1,5 +1,9 @@
-import Litt.CoinOverlap
-import Litt.CoinRows
+module
+
+public import Litt.CoinOverlap
+public import Litt.CoinRows
+
+@[expose] public section
 
 /-!
 # Weighted overlap sets for binary words

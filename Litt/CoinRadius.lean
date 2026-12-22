@@ -1,4 +1,8 @@
-import Litt.CoinPeriod
+module
+
+public import Litt.CoinPeriod
+
+@[expose] public section
 
 /-!
 # A radius for the long words and geometric bounds on overlap sums

@@ -1,4 +1,8 @@
-import Litt.CoinMass
+module
+
+public import Litt.CoinMass
+
+@[expose] public section
 
 /-!
 # The two additional partial-sum criteria for binary overlaps

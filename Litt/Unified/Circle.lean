@@ -1,5 +1,9 @@
-import Litt.Unified.Avoid
-import Litt.Unified.Rate
+module
+
+public import Litt.Unified.Avoid
+public import Litt.Unified.Rate
+
+@[expose] public section
 
 /-!
 # The circle formula
@@ -143,10 +147,6 @@ theorem cut_of_circle (hq : 0 < Fintype.card α) (A B : Window α l) (hl : 0 < l
   intro n
   exact (hr n).trans_eq (circleFormula hq A B hl hne n).symm
 
-#print axioms circleExp
-#print axioms weightedCircle
-#print axioms circleFormula
-#print axioms cut_of_circle
 
 end
 end Litt.Unified

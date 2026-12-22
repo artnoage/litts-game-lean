@@ -1,4 +1,8 @@
-import Litt.PartD
+module
+
+public import Litt.PartD
+
+@[expose] public section
 
 /-!
 # Part E: overlap estimates for a law with letter probabilities at most `1/3`

@@ -1,8 +1,12 @@
-import Litt.PartA
-import Litt.PartB
-import Litt.PartD
-import Litt.PartF
-import Litt.DomAssembly
+module
+
+public import Litt.PartA
+public import Litt.PartB
+public import Litt.PartD
+public import Litt.PartF
+public import Litt.DomAssembly
+
+@[expose] public section
 
 /-!
 # The dominance form of the ordering, without hypotheses
@@ -47,7 +51,5 @@ example (n : ℕ) (hn : 6 ≤ n) :
   · simp [selfOverlap, wordProb]
   · simp [deficit, e, selfOverlap, wordProb]; norm_num
 
-#print axioms law_ordering_dominance
-#print axioms law_ordering_of_dominance
 
 end Litt

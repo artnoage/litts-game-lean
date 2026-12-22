@@ -1,4 +1,8 @@
-import Litt.Algebra
+module
+
+public import Litt.Algebra
+
+@[expose] public section
 
 /-!
 # First subsequent hits in Litt's game
@@ -262,6 +266,5 @@ theorem partB : PartB := by
   · simpa [hne.symm, hS] using
       (renewal_mul p hp hne hl (Or.inr rfl) (T := B) rfl hb)
 
-#print axioms partB
 
 end Litt

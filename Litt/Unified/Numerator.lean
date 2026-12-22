@@ -1,5 +1,9 @@
-import Litt.Assembly
-import Litt.PartC
+module
+
+public import Litt.Assembly
+public import Litt.PartC
+
+@[expose] public section
 
 /-!
 # Numerator of `J/T` and `J/Q` for the uniform law
@@ -199,7 +203,6 @@ theorem numerator {α : Type} [Fintype α] [DecidableEq α]
     ring
   rwa [hfinal]
 
-#print axioms numerator
 
 end Unified
 

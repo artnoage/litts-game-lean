@@ -1,4 +1,8 @@
-import Litt.CoinCost
+module
+
+public import Litt.CoinCost
+
+@[expose] public section
 
 /-!
 # Exact tests at lengths five through seven

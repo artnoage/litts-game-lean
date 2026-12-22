@@ -1,4 +1,8 @@
-import Litt.Unified.Walk
+module
+
+public import Litt.Unified.Walk
+
+@[expose] public section
 
 /-!
 # Avoiding both words on a closed walk

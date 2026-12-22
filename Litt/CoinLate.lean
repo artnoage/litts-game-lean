@@ -1,4 +1,8 @@
-import Litt.CoinGap
+module
+
+public import Litt.CoinGap
+
+@[expose] public section
 
 /-!
 # When the first difference is the first period

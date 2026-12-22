@@ -1,5 +1,9 @@
-import Litt.CoinAssembly
-import Litt.PartC
+module
+
+public import Litt.CoinAssembly
+public import Litt.PartC
+
+@[expose] public section
 
 /-!
 # Series used in the binary cases

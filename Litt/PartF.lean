@@ -1,6 +1,10 @@
-import Litt.PartE
-import Litt.Assembly
-import Litt.Dominance
+module
+
+public import Litt.PartE
+public import Litt.Assembly
+public import Litt.Dominance
+
+@[expose] public section
 
 /-!
 # Part F: the overlap estimates for the dominance condition
@@ -457,5 +461,4 @@ theorem partF : PartF := by
     obtain ⟨g0, cg⟩ := key g hg
     exact fin hl hs1 c0 ρ0 ρpow hθ hcrit g0 cg n
 
-#print axioms partF
 end Litt

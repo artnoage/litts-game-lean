@@ -1,4 +1,8 @@
-import Litt.CoinSteps
+module
+
+public import Litt.CoinSteps
+
+@[expose] public section
 
 /-!
 # The exceptional pairs of length four

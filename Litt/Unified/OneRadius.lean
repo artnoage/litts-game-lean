@@ -1,4 +1,8 @@
-import Litt.PartD
+module
+
+public import Litt.PartD
+
+@[expose] public section
 
 /-!
 # One-radius lemma for the unified proof
@@ -148,7 +152,6 @@ theorem oneRadius {G R : PowerSeries ℝ} {π ρ : ℝ} {l : ℕ}
   · rw [hRC]
     exact Pos.mul' nΓinv kΓ (stepP f f_ps f0pos)
 
-#print axioms oneRadius
 
 end Unified
 

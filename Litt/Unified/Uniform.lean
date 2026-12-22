@@ -1,4 +1,8 @@
-import Litt.Unified.Factors
+module
+
+public import Litt.Unified.Factors
+
+@[expose] public section
 
 /-!
 # From coefficient tests to the finite-horizon statement
@@ -96,6 +100,5 @@ theorem of_tests (hq : 2 ≤ Fintype.card α)
     have h' : (wins B A (A.length + s) : ℝ) = wins A B (A.length + s) + 1 := by linarith
     exact_mod_cast h'
 
-#print axioms of_tests
 
 end Litt.Unified

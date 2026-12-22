@@ -1,7 +1,11 @@
-import Litt.CoinKernel
-import Litt.CoinConst
-import Litt.CoinShort
-import Litt.CoinLong
+module
+
+public import Litt.CoinKernel
+public import Litt.CoinConst
+public import Litt.CoinShort
+public import Litt.CoinLong
+
+@[expose] public section
 
 /-!
 # Finite-horizon comparison for the fair coin
@@ -12,6 +16,5 @@ namespace Litt
 theorem litt_coin : TargetCoin :=
   coinAssembly partA partB partC coinKernel coinConst coinJ coinSelf coinLong coinShort
 
-#print axioms litt_coin
 
 end Litt

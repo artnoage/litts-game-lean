@@ -1,5 +1,9 @@
-import Litt.Unified.Comparison
-import Litt.CoinLong
+module
+
+public import Litt.Unified.Comparison
+public import Litt.CoinLong
+
+@[expose] public section
 
 /-!
 # Binary radius from the new one-point comparison
@@ -74,7 +78,6 @@ theorem binaryRadiusPos {A B : Word} (ho : Ordered A B) (nc : ¬ HasConstant A B
     have test := checks_long hr h1 ho.1 hge nc e
     exact regularChecks ho.1 (by omega) e (by linarith [hr.lo]) h0 test
 
-#print axioms binaryRadiusPos
 
 /-- Weak form needed by the existing final assembly: `G/C₀` is strictly
 positive and `R/C₀` is nonnegative. -/
@@ -90,8 +93,6 @@ theorem binaryRadius {A B : Word} (ho : Ordered A B) (nc : ¬ HasConstant A B)
     have strong := regularChecks ho.1 (by omega) e (by linarith [hr.lo]) h0 test
     exact ⟨strong.1, strong.2.nn⟩
 
-#print axioms regularChecks
-#print axioms binaryRadius
 
 end Unified
 

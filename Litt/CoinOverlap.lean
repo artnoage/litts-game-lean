@@ -1,5 +1,9 @@
-import Litt.CoinSeries
-import Litt.PartE
+module
+
+public import Litt.CoinSeries
+public import Litt.PartE
+
+@[expose] public section
 
 /-!
 # Binary overlaps and factors of z

@@ -1,4 +1,8 @@
-import Litt.Laws
+module
+
+public import Litt.Laws
+
+@[expose] public section
 
 /-!
 # Exchangeability of the two counts for an arbitrary letter law: target statement (step 4)

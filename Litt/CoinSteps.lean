@@ -1,4 +1,8 @@
-import Litt.CoinRows
+module
+
+public import Litt.CoinRows
+
+@[expose] public section
 
 /-!
 # Common comparisons for the short words

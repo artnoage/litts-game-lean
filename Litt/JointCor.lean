@@ -1,5 +1,9 @@
-import Litt.Final
-import Litt.Bridge
+module
+
+public import Litt.Final
+public import Litt.Bridge
+
+@[expose] public section
 
 /-!
 # Two consequences of the exchangeability theorem
@@ -88,7 +92,5 @@ theorem exchangeable_converse (α : Type) [Fintype α] [DecidableEq α] (p : α 
   · exact (wordProb_pos hp A).ne' h0
   · exact h3 (sub_eq_zero.1 h0)
 
-#print axioms uniform_joint
-#print axioms exchangeable_converse
 
 end Litt

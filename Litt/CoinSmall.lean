@@ -1,5 +1,9 @@
-import Litt.CoinScale
-import Litt.CoinSteps
+module
+
+public import Litt.CoinScale
+public import Litt.CoinSteps
+
+@[expose] public section
 
 /-!
 # Six overlap patterns at lengths five and six

@@ -1,5 +1,9 @@
-import Litt.Assembly
-import Litt.PartF
+module
+
+public import Litt.Assembly
+public import Litt.PartF
+
+@[expose] public section
 
 /-!
 # The dominance form of the ordering, from parts A, B, C, D and F; and the old ordering from it
@@ -122,6 +126,4 @@ theorem lawOrdering_of_dominance (h : LawOrderingDominance) : LawOrdering := by
       exact max_eq_left (sub_nonpos.2 (hco j (by omega) hj.2))
     rw [this]; linarith
 
-#print axioms lawOrderingDominance
-#print axioms lawOrdering_of_dominance
 end Litt

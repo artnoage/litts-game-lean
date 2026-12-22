@@ -1,4 +1,8 @@
-import Litt.Assembly
+module
+
+public import Litt.Assembly
+
+@[expose] public section
 
 /-!
 # Binary words in Litt's game, the statements about explicit series

@@ -1,50 +1,52 @@
-import Litt.Algebra
-import Litt.Assembly
-import Litt.Bridge
-import Litt.CoinAlt
-import Litt.CoinAssembly
-import Litt.CoinCheck
-import Litt.CoinConst
-import Litt.CoinCore
-import Litt.CoinCost
-import Litt.CoinCross
-import Litt.CoinDU
-import Litt.CoinFinal
-import Litt.CoinGap
-import Litt.CoinKernel
-import Litt.CoinLate
-import Litt.CoinLong
-import Litt.CoinMass
-import Litt.CoinOverlap
-import Litt.CoinPeriod
-import Litt.CoinRadius
-import Litt.CoinRows
-import Litt.CoinRuns
-import Litt.CoinScale
-import Litt.CoinSeries
-import Litt.CoinShort
-import Litt.CoinSmall
-import Litt.CoinSpecial
-import Litt.CoinSteps
-import Litt.Core
-import Litt.DomAssembly
-import Litt.DomFinal
-import Litt.Dominance
-import Litt.Examples
-import Litt.Final
-import Litt.Joint
-import Litt.JointA
-import Litt.JointAlg
-import Litt.JointCor
-import Litt.Laws
-import Litt.Margin
-import Litt.MarginProof
-import Litt.PartA
-import Litt.PartB
-import Litt.PartC
-import Litt.PartD
-import Litt.PartE
-import Litt.PartF
-import Litt.Statement
-import Litt.Strings
-import Litt.Unified
+module
+
+public import Litt.Algebra
+public import Litt.Assembly
+public import Litt.Bridge
+public import Litt.CoinAlt
+public import Litt.CoinAssembly
+public import Litt.CoinCheck
+public import Litt.CoinConst
+public import Litt.CoinCore
+public import Litt.CoinCost
+public import Litt.CoinCross
+public import Litt.CoinDU
+public import Litt.CoinFinal
+public import Litt.CoinGap
+public import Litt.CoinKernel
+public import Litt.CoinLate
+public import Litt.CoinLong
+public import Litt.CoinMass
+public import Litt.CoinOverlap
+public import Litt.CoinPeriod
+public import Litt.CoinRadius
+public import Litt.CoinRows
+public import Litt.CoinRuns
+public import Litt.CoinScale
+public import Litt.CoinSeries
+public import Litt.CoinShort
+public import Litt.CoinSmall
+public import Litt.CoinSpecial
+public import Litt.CoinSteps
+public import Litt.Core
+public import Litt.DomAssembly
+public import Litt.DomFinal
+public import Litt.Dominance
+public import Litt.Examples
+public import Litt.Final
+public import Litt.Joint
+public import Litt.JointA
+public import Litt.JointAlg
+public import Litt.JointCor
+public import Litt.Laws
+public import Litt.Margin
+public import Litt.MarginProof
+public import Litt.PartA
+public import Litt.PartB
+public import Litt.PartC
+public import Litt.PartD
+public import Litt.PartE
+public import Litt.PartF
+public import Litt.Statement
+public import Litt.Strings
+public import Litt.Unified

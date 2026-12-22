@@ -1,9 +1,13 @@
-import Litt.PartA
-import Litt.PartB
-import Litt.PartD
-import Litt.PartE
-import Litt.Assembly
-import Litt.JointA
+module
+
+public import Litt.PartA
+public import Litt.PartB
+public import Litt.PartD
+public import Litt.PartE
+public import Litt.Assembly
+public import Litt.JointA
+
+@[expose] public section
 
 /-!
 # Main theorems, without hypotheses
@@ -33,12 +37,5 @@ example (α : Type) [Fintype α] [DecidableEq α] (h : 3 ≤ Fintype.card α) (A
     wins A B n < wins B A n ∧ 2 * wins B A n < Fintype.card α ^ n :=
   ⟨(litt_large_alphabet α h A B hl hc).2.1 n hn, (litt_large_alphabet α h A B hl hc).2.2.2.1 n⟩
 
-#print axioms litt_large_alphabet
-#print axioms litt_fair
-#print axioms law_fair
-#print axioms law_first_difference
-#print axioms law_half
-#print axioms law_ordering
-#print axioms law_exchangeable
 
 end Litt

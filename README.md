@@ -1,6 +1,15 @@
 # Litt's game in Lean 4
 
-Formal proofs for the paper *Finite-horizon win probabilities in Litt's game* by Vaios Laschos.
+Formal proofs for the paper [*Finite-horizon win probabilities in Litt's game*](https://arxiv.org/abs/2612.29309) by Vaios Laschos.
+
+This branch, `palomar`, is the version prepared for the [Palomar registry](https://palomar-registry.org) of Lean proofs. It has the same
+definitions and proofs as [`main`](https://github.com/artnoage/litts-game-lean/tree/main). The files use Lean's module system, and two files were added:
+
+- [Challenge.lean](Challenge.lean) states the definitions and the eight theorems, with `sorry` in place of the proofs. To know what has been
+  proved it is enough to read this file.
+- [Solution.lean](Solution.lean) proves the same eight theorems from the library `Litt`.
+
+[formalization.yaml](formalization.yaml) records the sources, the scope and the use of AI systems.
 
 Two players choose words `A` and `B` of the same length and read the same random string. Each scores a
 point for every occurrence of their word, overlaps included. The paper compares the probabilities that
@@ -16,13 +25,20 @@ lake exe cache get    # download compiled Mathlib
 lake build
 ```
 
-The build prints the axioms behind each main theorem. All of them depend only on `propext`,
-`Classical.choice` and `Quot.sound`.
+All theorems depend only on `propext`, `Classical.choice` and `Quot.sound`. Files in the module system cannot contain
+`#print axioms`. To see the axioms, run a separate file with `lake env lean`:
+
+```
+import Solution
+#print axioms LittGame.finite_horizon
+```
+
+The only uses of `sorry` are the eight in `Challenge.lean`.
 
 ## What to read
 
-The statements are separated from the proofs. To know what has been proved it is enough to read the
-statement files, which contain definitions and propositions and no proofs.
+Inside the library the statements are also separated from the proofs. The statement files contain definitions and
+propositions and no proofs.
 
 | File | Content |
 | --- | --- |
@@ -132,7 +148,7 @@ case by case, and `Litt/CoinFinal.lean` puts everything together.
 
 ## Checking
 
-Besides the ordinary build, the compiled files were replayed with `leanchecker` and exported and
+The compiled `Solution` was replayed with `leanchecker`. The files of the case-by-case derivation on `main` were also exported and
 checked with the independent kernel `nanoda`.
 
 The proofs were developed with substantial assistance from AI systems.

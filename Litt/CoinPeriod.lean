@@ -1,4 +1,8 @@
-import Litt.CoinScale
+module
+
+public import Litt.CoinScale
+
+@[expose] public section
 
 /-!
 # Periodic extensions of the binary words

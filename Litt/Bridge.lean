@@ -1,16 +1,12 @@
-import Litt.Statement
+module
+
+public import Litt.Statement
+
+@[expose] public section
 
 /-! Links between the statement file and the published formulation. -/
 namespace LittCheck
 open Litt Finset
-#check @occ
-#check @wins
-#check @winsOrTies
-#check @borders
-#check @autocorr
-#check @firstHorizon
-#print TargetLarge
-#print TargetFair
 set_option linter.unusedSectionVars false
 variable {α β : Type*} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
 
@@ -376,15 +372,4 @@ theorem fair_all (h : TargetFair) (α : Type u) [Fintype α] [DecidableEq α] : 
   have := h (Fin (Fintype.card α)) (A.map e) (B.map e) (by simpa using hl)
     (by simpa [autocorr, borders_map] using hc) n
   simpa [wins_map] using this
-#print axioms all_iff
-#print axioms fair_all
-#print axioms all_of_targets
-#print axioms occF_eq
-#print axioms horizon_ok
-#print axioms prob
-#print axioms source_of_target
-#print axioms fair_of_joint
-#print axioms order_colex
-#print axioms occ_eq_source
-#print axioms hyp_same
 end LittCheck

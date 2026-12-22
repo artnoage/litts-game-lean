@@ -1,5 +1,5 @@
 name = "litt"
-defaultTargets = ["Litt"]
+defaultTargets = ["Litt", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -8,4 +8,14 @@ rev = "v4.35.0"
 
 [[lean_lib]]
 name = "Litt"
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+leanOptions = { autoImplicit = false }
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
 leanOptions = { autoImplicit = false }

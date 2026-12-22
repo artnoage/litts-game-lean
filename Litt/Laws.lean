@@ -1,4 +1,8 @@
-import Litt.Statement
+module
+
+public import Litt.Statement
+
+@[expose] public section
 
 /-!
 # Litt's game for independent letters with an arbitrary law: target statements (step 2)

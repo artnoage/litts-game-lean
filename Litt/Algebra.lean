@@ -1,4 +1,9 @@
-import Litt.Core
+module
+
+public import Litt.Core
+
+@[expose] public section
+
 open PowerSeries Finset
 namespace Litt
 /-- Part A, elimination: three linear relations give the recurrence. `f k`: total series at score `k`;
@@ -78,6 +83,4 @@ theorem partB_alg (a b u v S U V F F' : PowerSeries ℝ)
   · linear_combination (Lser * u + S) * h3 - (Lser * (1 + a) + S) * h4
   · linear_combination (Lser * u + S) * h1 - (Lser * (1 + a) + S) * h2
   · linear_combination (Lser * v + S) * h4 - (Lser * (1 + b) + S) * h3
-#print axioms partA_of
-#print axioms partB_alg
 end Litt

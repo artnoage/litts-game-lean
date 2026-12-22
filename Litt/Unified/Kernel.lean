@@ -1,7 +1,11 @@
-import Litt.CoinKernel
-import Litt.CoinSeries
-import Litt.Unified.Numerator
-import Litt.Unified.Subalphabet
+module
+
+public import Litt.CoinKernel
+public import Litt.CoinSeries
+public import Litt.Unified.Numerator
+public import Litt.Unified.Subalphabet
+
+@[expose] public section
 
 /-!
 # The two denominators in the uniform comparison
@@ -121,7 +125,6 @@ theorem kernel_exists (hq : 0 < Fintype.card α) {A B : List α}
   exact ⟨U, V, f * g, H, K, nU, nV, nf.mul ng, nH, nH1, nK, u0, v0, by simp [f0],
     h1, k1, d1, c1, eu, ev, ec, et, hk, hlead, score_margin d K (V * H) _ d1 c1 hk hm⟩
 
-#print axioms kernel_exists
 
 end
 end Litt.Unified

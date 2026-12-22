@@ -1,7 +1,11 @@
-import Litt.PartA
-import Litt.PartB
-import Litt.PartC
-import Litt.CoinCore
+module
+
+public import Litt.PartA
+public import Litt.PartB
+public import Litt.PartC
+public import Litt.CoinCore
+
+@[expose] public section
 
 /-!
 # The positive score root for binary words
@@ -245,7 +249,4 @@ theorem root_unique {C dU dV y y' : PowerSeries ℝ} (hC : constantCoeff C = 1) 
     rw [e, pow_succ]
     exact mul_dvd_mul ih (dvd_add (dvd_of_const (by simp [hC])) ((dvd_of_const hU).mul_right _))
 
-#print axioms partC_strong
-#print axioms root_unique
-#print axioms coinKernel
 end Litt

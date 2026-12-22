@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LittGame.finite_horizon",
+    "LittGame.fair",
+    "LittGame.law_exchangeable",
+    "LittGame.law_fair",
+    "LittGame.law_first_difference",
+    "LittGame.law_half",
+    "LittGame.law_excess",
+    "LittGame.law_convex"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

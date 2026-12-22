@@ -1,4 +1,9 @@
-import Litt.Core
+module
+
+public import Litt.Core
+
+@[expose] public section
+
 open PowerSeries Finset
 set_option linter.deprecated false
 namespace Litt
@@ -215,5 +220,4 @@ theorem partC : PartC := by
     have hJ : D * B - 2 * (D * U) = Lser * (1 - a + b) := by rw [c1, c2, hG]; ring
     linear_combination (-2 * B) * D * sB + D * c1 - 2 * S * Rser a b u v * hQ
       + 2 * S * Rser a b u v * K * (V * H) * hJ
-#print axioms partC
 end Litt

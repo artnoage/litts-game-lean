@@ -1,4 +1,8 @@
-import Litt.CoinSeries
+module
+
+public import Litt.CoinSeries
+
+@[expose] public section
 
 /-!
 # Reduction to the twelve overlap patterns of words of length three and four

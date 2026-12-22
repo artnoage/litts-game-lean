@@ -1,4 +1,8 @@
-import Litt.CoinCore
+module
+
+public import Litt.CoinCore
+
+@[expose] public section
 
 /-!
 # Assembly of the binary theorem from the five cases
@@ -216,5 +220,4 @@ theorem coinAssembly : CoinAssembly := by
   obtain ⟨h1, h2, h3⟩ := coin_facts hK hConst hJ hSelf hLong hShort (A := A) (B := B) ⟨hl, hlt⟩
   exact finiteHorizon_of_facts hA hB hC (by simp) hl hlt h1 h2 h3
 
-#print axioms coinAssembly
 end Litt

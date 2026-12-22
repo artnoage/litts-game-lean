@@ -1,7 +1,11 @@
-import Litt.CoinConst
-import Litt.CoinShort
-import Litt.Unified.BinaryRadius
-import Litt.Unified.Large
+module
+
+public import Litt.CoinConst
+public import Litt.CoinShort
+public import Litt.Unified.BinaryRadius
+public import Litt.Unified.Large
+
+@[expose] public section
 
 /-!
 # The binary comparison
@@ -85,7 +89,5 @@ theorem binary_tests (ho : Ordered A B) : Litt.Unified.Tests (game A B) := by
 theorem coin : TargetCoin :=
   of_tests (by simp) fun _ _ hl ho ↦ binary_tests ⟨hl, ho⟩
 
-#print axioms binaryGrowth
-#print axioms coin
 
 end Litt.Unified

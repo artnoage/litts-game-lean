@@ -1,5 +1,9 @@
-import Litt.CoinLate
-import Litt.CoinSmall
+module
+
+public import Litt.CoinLate
+public import Litt.CoinSmall
+
+@[expose] public section
 
 /-!
 # All nonconstant pairs of binary words of length at least five

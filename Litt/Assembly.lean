@@ -1,5 +1,10 @@
-import Litt.Core
-import Litt.Bridge
+module
+
+public import Litt.Core
+public import Litt.Bridge
+
+@[expose] public section
+
 open PowerSeries Finset
 set_option linter.unusedSectionVars false
 set_option linter.deprecated false
@@ -491,9 +496,4 @@ theorem targetFair (hA : PartA) (hB : PartB) (hC : PartC) : TargetFair := by
   have hqR : (0 : ℝ) < Fintype.card α := by exact_mod_cast hq0
   exact_mod_cast mul_right_cancel₀ (by positivity) this
 
-#print axioms targetLarge
-#print axioms targetFair
-#print axioms lawHalf
-#print axioms lawOrdering
-#print axioms lawFirstDifference
 end Litt

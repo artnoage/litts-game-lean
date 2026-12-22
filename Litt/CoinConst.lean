@@ -1,6 +1,10 @@
-import Litt.CoinDU
-import Litt.CoinRuns
-import Litt.PartB
+module
+
+public import Litt.CoinDU
+public import Litt.CoinRuns
+public import Litt.PartB
+
+@[expose] public section
 
 /-!
 # The constant-target comparison in Litt's game
@@ -122,6 +126,5 @@ theorem coinConst : CoinConst := by
   simp only [data, Data.J, sser_z]
   exact Coin.Const.end_quot ho.1 ha hb (by omega)
 
-#print axioms coinConst
 
 end Litt

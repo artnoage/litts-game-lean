@@ -1,4 +1,8 @@
-import Litt.Laws
+module
+
+public import Litt.Laws
+
+@[expose] public section
 
 /-!
 # The five intermediate statements of the proof

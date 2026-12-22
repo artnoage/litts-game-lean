@@ -1,4 +1,8 @@
-import Litt.Unified.Circle
+module
+
+public import Litt.Unified.Circle
+
+@[expose] public section
 
 /-!
 # A smaller alphabet gives a lower bound for all circle coefficients
@@ -138,7 +142,6 @@ theorem singleCut (hq : 2 ≤ Fintype.card α) {A B : List α}
     exact ⟨rfl, fun y hy ↦ (h y hy).choose_spec.symm⟩
   simpa using alphabetCut e (by omega) (by simp) hn hl hxA hxB
 
-#print axioms singleCut
 
 end
 end Litt.Unified

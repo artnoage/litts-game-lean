@@ -1,4 +1,8 @@
-import Litt.CoinOverlap
+module
+
+public import Litt.CoinOverlap
+
+@[expose] public section
 
 /-!
 # Constant words without the graph determinant

@@ -1,7 +1,11 @@
-import Litt.PartE
-import Litt.Unified.Uniform
-import Litt.Unified.Comparison
-import Litt.Unified.TwoLetters
+module
+
+public import Litt.PartE
+public import Litt.Unified.Uniform
+public import Litt.Unified.Comparison
+public import Litt.Unified.TwoLetters
+
+@[expose] public section
 
 /-!
 # Uniform alphabets of size at least three
@@ -79,6 +83,5 @@ theorem large : TargetLarge := by
   intro α _ _ hq
   exact of_tests (by omega) fun _ _ hl ho ↦ large_tests hq hl ho
 
-#print axioms large
 
 end Litt.Unified

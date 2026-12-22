@@ -1,4 +1,8 @@
-import Litt.Assembly
+module
+
+public import Litt.Assembly
+
+@[expose] public section
 
 /-! Weighted sums over strings, splitting at a position, and occurrences when one letter is added. -/
 

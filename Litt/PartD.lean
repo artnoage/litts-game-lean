@@ -1,5 +1,10 @@
-import Litt.Core
-import Litt.PartC
+module
+
+public import Litt.Core
+public import Litt.PartC
+
+@[expose] public section
+
 open PowerSeries Finset
 set_option linter.deprecated false
 namespace Litt
@@ -350,5 +355,4 @@ theorem partD : PartD := by
     rw [RG, map_sub, map_one, rs_sub, rs_one]; linarith [(q22 n).2, K2 n]
   · intro f hf
     rw [iD]; exact nΓ.mul' (step _ hf)
-#print axioms partD
 end Litt

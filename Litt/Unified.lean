@@ -1,4 +1,8 @@
-import Litt.Unified.Binary
+module
+
+public import Litt.Unified.Binary
+
+@[expose] public section
 
 /-!
 # Litt's game via closed walks and one-radius comparison
@@ -22,8 +26,5 @@ theorem fair (α : Type*) [Fintype α] [DecidableEq α] : Fair α :=
 theorem uniform (α : Type*) [Fintype α] [DecidableEq α] : FiniteHorizon α ∧ Fair α :=
   ⟨finiteHorizon α, fair α⟩
 
-#print axioms finiteHorizon
-#print axioms fair
-#print axioms uniform
 
 end Litt.Unified

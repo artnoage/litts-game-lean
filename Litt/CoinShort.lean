@@ -1,4 +1,8 @@
-import Litt.CoinSpecial
+module
+
+public import Litt.CoinSpecial
+
+@[expose] public section
 
 /-!
 # The short-word comparison
@@ -129,6 +133,5 @@ namespace Litt
 
 theorem coinShort : CoinShort := Coin.Short.of_rows Coin.Short.all_rows
 
-#print axioms coinShort
 
 end Litt

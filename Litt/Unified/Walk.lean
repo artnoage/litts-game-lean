@@ -1,5 +1,9 @@
-import Litt.PartB
-import Litt.Strings
+module
+
+public import Litt.PartB
+public import Litt.Strings
+
+@[expose] public section
 
 /-!
 # Windows and closed walks

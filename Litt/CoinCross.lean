@@ -1,4 +1,8 @@
-import Litt.CoinRadius
+module
+
+public import Litt.CoinRadius
+
+@[expose] public section
 
 /-!
 # Overlap bounds when neither word alternates
