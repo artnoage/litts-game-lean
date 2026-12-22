@@ -33,20 +33,23 @@ sources:
     id: "https://doi.org/10.5802/crmath.783"
     type: paper
     location: "Comptes Rendus Mathématique 363 (2025), 977-984; Conjecture 2 (Conjecture 1 in arXiv:2406.20049v2) and Theorem 1"
-    relationship: background
+    relationship: independently-proves
     author_endorsement: not-contacted
     note: >-
-      States the fair-coin case of LittGame.finite_horizon as a conjecture. Its Theorem 1 is the fair-coin case of
-      LittGame.law_exchangeable, which is proved here by a different argument.
+      States the fair-coin case of LittGame.finite_horizon as a conjecture, which is proved here. Its Theorem 1 is a known
+      result: it is the fair-coin case of LittGame.law_exchangeable, which is proved here by a different argument, and it
+      gives LittGame.fair for fair coins.
   - title: "The generalized Alice HH vs Bob HT problem"
     authors: ["Svante Janson", "Mihai Nica", "Simon Segert"]
     id: "arXiv:2503.19035"
     type: paper
-    relationship: background
+    location: "Theorem 1.1 and Remark 1.2"
+    relationship: adapts
     author_endorsement: not-contacted
     note: >-
-      Extends the fairness theorem to every finite uniform alphabet (Remark 1.2) and proves the strict inequalities of the
-      main theorem for all sufficiently long strings (Theorem 1.1).
+      Remark 1.2 extends the fairness theorem to every finite uniform alphabet, so LittGame.fair was known. Theorem 1.1
+      proves the strict inequalities of LittGame.finite_horizon for all sufficiently long strings. LittGame.finite_horizon
+      extends this to every length, with an explicit threshold.
 status:
   scope: >-
     Every statement in Challenge.lean is proved. Not formalized: Theorem 25 of the paper without the condition on the letter
