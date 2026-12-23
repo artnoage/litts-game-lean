@@ -80,7 +80,6 @@ fidelity:
     Theorem 28 for convex functions; the formal statement assumes f(0) = 0, as its proof does, and contains one further term.
 review:
   status: agent-reviewed
-  reviewers: ["none"]
   notes: >-
     AI agents compared the formal statements with the paper. The paper states that the author has checked the proofs and the
     text. No independent human expert has reviewed the formalization.

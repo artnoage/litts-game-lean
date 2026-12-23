@@ -7,7 +7,7 @@ public import Litt.Laws
 /-!
 # Winning by a margin: target statements (step 5)
 
-`B` wins more often, `A` wins by more. If `B` is never behind up to length `n`, then at length `n`
+`B` wins more often, `A` wins by more. If at every length up to `n` the word `B` is at least as likely to win as `A`, then at length `n`
 the expected amount by which `A` leads beyond any level `m` is at least the same quantity for `B`.
 Equivalently, the winning margin of `A` dominates that of `B` in the convex order.
 -/
@@ -25,7 +25,7 @@ noncomputable def excessMean (p : α → ℝ) (X Y : List α) (n m : ℕ) : ℝ 
 noncomputable def marginMean (p : α → ℝ) (f : ℕ → ℝ) (X Y : List α) (n : ℕ) : ℝ :=
   ∑ s : Fin n → α, f (occ X (List.ofFn s) - occ Y (List.ofFn s)) * ∏ i, p (s i)
 
-/-- Every law: if `B` is never behind up to length `n`, then `A` has the larger expected excess
+/-- Every law: if at every length up to `n` the word `B` is at least as likely to win as `A`, then `A` has the larger expected excess
 over every level `m` at length `n`. For `m = 0` both sides are equal, since the means agree. -/
 def LawExcess : Prop :=
   ∀ (α : Type) [Fintype α] [DecidableEq α] (p : α → ℝ), IsLaw p →

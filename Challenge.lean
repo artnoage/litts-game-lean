@@ -142,16 +142,17 @@ theorem LittGame.law_half (α : Type) [Fintype α] [DecidableEq α] (p : α → 
     winProb p A B n < 1 / 2 := by
   sorry
 
-/-- The word that wins less often wins by more. If `B` has never been behind up to length `n`, then at length `n` the expected excess
-of the lead of `A` over any level `m` is at least that of `B` (Theorem 28). -/
+/-- The word that wins less often wins by more. Suppose that for every length `i ≤ n` the probability that `B` wins is at least the
+probability that `A` wins. Then at length `n` the expected excess of the lead of `A` over any level `m` is at least that of `B`
+(Theorem 28). The assumption concerns the probabilities `winProb`, not the scores in a single random string. -/
 theorem LittGame.law_excess (α : Type) [Fintype α] [DecidableEq α] (p : α → ℝ) (hp : IsLaw p)
     (A B : List α) (hl : A.length = B.length) (hw : wordProb p A = wordProb p B)
     (n : ℕ) (h : ∀ i ≤ n, winProb p A B i ≤ winProb p B A i) (m : ℕ) :
     excessMean p B A n m ≤ excessMean p A B n m := by
   sorry
 
-/-- The same comparison for a function `f` that is convex on the natural numbers with `f 0 = 0`, with the additional term from the
-proof of Theorem 28. For `f k = k ^ 2` this term is twice the difference of the win probabilities. -/
+/-- The same comparison, under the same assumption on the win probabilities at all lengths `i ≤ n`, for a function `f` that is convex
+on the natural numbers with `f 0 = 0`, with the additional term from the proof of Theorem 28. For `f k = k ^ 2` this term is twice the difference of the win probabilities. -/
 theorem LittGame.law_convex (α : Type) [Fintype α] [DecidableEq α] (p : α → ℝ) (hp : IsLaw p)
     (A B : List α) (hl : A.length = B.length) (hw : wordProb p A = wordProb p B)
     (n : ℕ) (h : ∀ i ≤ n, winProb p A B i ≤ winProb p B A i)
